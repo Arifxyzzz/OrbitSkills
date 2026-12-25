@@ -1,7 +1,7 @@
 ﻿settings:
   # Language used by the plugin.
   # Available: EN, ID, MY, PH, CN, ES, JP, KR, TH, VN, RU, FR, DE.
-  language: EN
+  language: ID
 
   # Keeps old configs updated with new defaults.
   # Leave this value as-is.

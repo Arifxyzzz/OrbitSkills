@@ -56,6 +56,53 @@ menu:
         - "{clan_passive_lines}"
     auto-toggle:
       lore: ["&#8FA0B7Rare → Epic → Mythic"]
+  races:
+    HUMAN:
+      description: ["Balanced starter race - no strengths, no weaknesses."]
+    SLIME:
+      description: ["Elastic body - knockback resistant."]
+      passive-skills: ["&dRebound &7- bounces attackers back and reduces damage.", "&dElastic Skin &7- knockback reduced."]
+    GUARDIAN:
+      description: ["Ocean sentinel - tanky underwater."]
+      passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&dIron Scales &7- high DEF and HP."]
+    DWARF:
+      description: ["Underground master - mining and crafting."]
+      passive-skills: ["&eHaste &7- permanent mining speed.", "&eOre Instinct &7- bonus ore drops.", "&dArmor Mastery &7- extra DEF when wearing armor."]
+    MERMAID:
+      description: ["Ocean healer - sustain and exploration."]
+      passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&aOcean Bounty &7- bonus fishing EXP.", "&dTidal Heal &7- enhanced potion power."]
+    ORC:
+      description: ["Savage warrior - high damage, low defense."]
+      passive-skills: ["&cBlood Fury &7- melee hits cause Wither and bonus damage.", "&dBerserker &7- move faster after a kill."]
+    ELF:
+      description: ["Forest archer - precision and explosive arrows."]
+      passive-skills: ["&cExplosive Arrow &7- arrows explode on hit.", "&eMulti-Shot &7- shoots 2 extra arrows.", "&dEagle Eye &7- high archery damage."]
+    TITAN:
+      description: ["Colossal tank - massive HP and thorns."]
+      passive-skills: ["&dTitan Blood &7- largest HP bonus of all races.", "&dThorns &7- reflects damage back to the attacker."]
+    GOLEM:
+      description: ["Living fortress - highest DEF."]
+      passive-skills: ["&dStone Skin &7- highest DEF bonus.", "&dQuake &7- melee hits slow nearby enemies.", "&eStone Memory &7- bonus mining drops."]
+    KITSUNE:
+      description: ["Agile spirit fox - debuff and sustain."]
+      passive-skills: ["&dSpirit Trick &7- marks enemies and buffs speed.", "&dFox Step &7- reduces damage and grants speed when hit.", "&5Night Prowler &7- bonus damage at night."]
+    FROSTBORNE:
+      description: ["Ice lord - slows and controls enemies."]
+      passive-skills: ["&bChill &7- hits slow enemies.", "&dFrozen Armor &7- solid DEF and HP."]
+    VAMPIRE:
+      description: ["Night hunter - lifesteal and speed."]
+      passive-skills: ["&cLifesteal &7- heals a portion of damage dealt.", "&5Night Runner &7- speed boost at night.", "&5Blood Moon &7- massive damage bonus at night."]
+    DRAGONKIN:
+      description: ["Dragon bloodline - fire and power."]
+      passive-skills: ["&cDragon Breath &7- launches a fireball on melee hit.", "&cFire Claws &7- every hit sets the target on fire.", "&dDragon Scales &7- high all-around stats."]
+    DEMON:
+      description: ["Hellspawn - glass cannon with lightning."]
+      passive-skills: ["&5Hell Strike &7- lightning strikes the target with bonus damage and slow.", "&cDemonic Power &7- highest damage bonus, but fragile.", "&dShadow Speed &7- move faster after a kill."]
+    SULFURKIN:
+      description: ["Sulfur-born survivor - erupts after melee hits."]
+      passive-skills: ["&6Sulfur Eruption &7- melee hits burst nearby enemies and slow them.", "&dVolatile Skin &7- extra damage and HP from sulfur caves."]
+    BOGWITCH:
+      description: ["Swamp witch with curses and strong sustain."]
   guide:
     grinding:
       lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]

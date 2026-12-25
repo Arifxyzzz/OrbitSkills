@@ -3,6 +3,8 @@ menu:
   size: 36
   title: "Guilds"
   entry-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  prev-slot: 28
+  next-slot: 34
   current-slot: 4
   items:
     guild-current:

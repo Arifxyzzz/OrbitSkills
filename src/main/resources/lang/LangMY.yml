@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Had"
 menu:
   words: { unlocked: "&#B8F7D4Terbuka", locked: "&#FFB6C8Terkunci" }
+  races:
+    HUMAN: { description: ["Race permulaan yang seimbang tanpa kekuatan atau kelemahan."] }
+    SLIME: { description: ["Badan anjal yang tahan knockback."], passive-skills: ["&dRebound &7- memantulkan serangan dan mengurangkan damage.", "&dElastic Skin &7- knockback berkurang."] }
+    GUARDIAN: { description: ["Penjaga lautan yang kuat di bawah air."], passive-skills: ["&bWater Breathing &7- nafas tanpa had di bawah air.", "&dIron Scales &7- DEF dan HP tinggi."] }
+    DWARF: { description: ["Pakar bawah tanah untuk mining dan crafting."], passive-skills: ["&eHaste &7- kelajuan mining kekal.", "&eOre Instinct &7- bonus drop ore."] }
+    MERMAID: { description: ["Penyembuh lautan untuk sustain dan penerokaan."], passive-skills: ["&bWater Breathing &7- nafas tanpa had di bawah air.", "&aOcean Bounty &7- bonus EXP memancing."] }
+    ORC: { description: ["Pahlawan buas dengan damage tinggi dan defense rendah."], passive-skills: ["&cBlood Fury &7- serangan melee menyebabkan Wither dan damage tambahan.", "&dBerserker &7- bergerak lebih pantas selepas membunuh."] }
+    ELF: { description: ["Pemanah hutan dengan anak panah tepat dan meletup."], passive-skills: ["&cExplosive Arrow &7- anak panah meletup apabila terkena.", "&eMulti-Shot &7- menembak 2 anak panah tambahan."] }
+    SULFURKIN: { description: ["Penyintas sulfur yang meletup selepas serangan melee."], passive-skills: ["&6Sulfur Eruption &7- serangan melee meletupkan dan memperlahankan musuh berdekatan.", "&dVolatile Skin &7- damage dan HP tambahan dari gua sulfur."] }
+    TITAN: { description: ["Pahlawan purba dengan kekuatan dan ketahanan besar."], passive-skills: ["&cTitan Strength &7- damage dan HP tambahan."] }
+    GOLEM: { description: ["Race pertahanan yang diperbuat daripada bahan kukuh."], passive-skills: ["&dStone Body &7- DEF tinggi dan damage diterima berkurang."] }
+    KITSUNE: { description: ["Race musang tangkas yang mahir dalam kelajuan dan sihir."], passive-skills: ["&dFox Trick &7- kelajuan dan dodge tambahan."] }
+    FROSTBORNE: { description: ["Race ais dari tanah yang sejuk."], passive-skills: ["&bFrost Aura &7- memperlahankan musuh berdekatan."] }
+    VAMPIRE: { description: ["Race malam yang memulihkan nyawa melalui serangan."], passive-skills: ["&cLife Steal &7- sebahagian damage menjadi nyawa."] }
+    DRAGONKIN: { description: ["Pahlawan kuat yang mewarisi kuasa naga."], passive-skills: ["&6Dragon Breath &7- serangan memberi damage api tambahan."] }
+    DEMON: { description: ["Race damage tinggi dari jurang."], passive-skills: ["&4Infernal Power &7- damage meningkat apabila HP rendah."] }
+    BOGWITCH: { description: ["Ahli sihir paya yang mahir dalam kutukan dan kawalan."], passive-skills: ["&5Bog Curse &7- serangan boleh melemahkan musuh."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Muat semula fail"

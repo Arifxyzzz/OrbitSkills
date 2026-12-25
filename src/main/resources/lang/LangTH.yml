@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8จำกัด"
 menu:
   words: { unlocked: "&#B8F7D4เปิด", locked: "&#FFB6C8ล็อค" }
+  races:
+    HUMAN: { description: ["เผ่าเริ่มต้นที่สมดุล ไม่มีจุดเด่นหรือจุดด้อย"] }
+    SLIME: { description: ["ร่างกายยืดหยุ่นและต้านทานแรงกระเด็น"], passive-skills: ["&dRebound &7- สะท้อนการโจมตีและลดความเสียหาย", "&dElastic Skin &7- ลดแรงกระเด็น"] }
+    GUARDIAN: { description: ["ผู้พิทักษ์มหาสมุทรที่แข็งแกร่งสำหรับการต่อสู้ใต้น้ำ"], passive-skills: ["&bWater Breathing &7- หายใจใต้น้ำได้ไม่จำกัด", "&dIron Scales &7- ได้รับ DEF และ HP สูง"] }
+    DWARF: { description: ["ปรมาจารย์ใต้ดินด้านการขุดและการคราฟต์"], passive-skills: ["&eHaste &7- ความเร็วขุดถาวร", "&eOre Instinct &7- ได้แร่เพิ่มเติม"] }
+    MERMAID: { description: ["ผู้รักษาแห่งมหาสมุทรที่เหมาะกับการต่อสู้ยืดเยื้อและการสำรวจ"], passive-skills: ["&bWater Breathing &7- หายใจใต้น้ำได้ไม่จำกัด", "&aOcean Bounty &7- ได้ EXP จากการตกปลาเพิ่มเติม"] }
+    ORC: { description: ["นักรบเถื่อนที่สร้างความเสียหายสูงแต่ป้องกันต่ำ"], passive-skills: ["&cBlood Fury &7- การโจมตีระยะประชิดทำให้ติด Wither และสร้างความเสียหายเพิ่ม", "&dBerserker &7- เคลื่อนที่เร็วขึ้นหลังสังหาร"] }
+    ELF: { description: ["นักธนูแห่งป่าที่ใช้ลูกธนูแม่นยำและระเบิดได้"], passive-skills: ["&cExplosive Arrow &7- ลูกธนูระเบิดเมื่อโดนเป้าหมาย", "&eMulti-Shot &7- ยิงลูกธนูเพิ่ม 2 ดอก"] }
+    SULFURKIN: { description: ["ผู้รอดชีวิตจากกำมะถันที่ระเบิดหลังโจมตีระยะประชิด"], passive-skills: ["&6Sulfur Eruption &7- การโจมตีระยะประชิดระเบิดและทำให้ศัตรูใกล้เคลื่อนที่ช้าลง", "&dVolatile Skin &7- ได้รับความเสียหายและ HP เพิ่มจากถ้ำกำมะถัน"] }
+    TITAN: { description: ["นักรบโบราณที่มีพลังและความทนทานมหาศาล"], passive-skills: ["&cTitan Strength &7- ได้รับความเสียหายและ HP เพิ่ม"] }
+    GOLEM: { description: ["เผ่าป้องกันที่สร้างจากวัสดุแข็งแกร่ง"], passive-skills: ["&dStone Body &7- DEF สูงและลดความเสียหายที่ได้รับ"] }
+    KITSUNE: { description: ["เผ่าจิ้งจอกที่ว่องไวและเชี่ยวชาญด้านความเร็วกับเวทมนตร์"], passive-skills: ["&dFox Trick &7- ได้รับความเร็วและการหลบหลีกเพิ่ม"] }
+    FROSTBORNE: { description: ["เผ่าน้ำแข็งจากดินแดนเยือกแข็ง"], passive-skills: ["&bFrost Aura &7- ทำให้ศัตรูใกล้เคลื่อนที่ช้าลง"] }
+    VAMPIRE: { description: ["เผ่าแห่งรัตติกาลที่ฟื้นฟูชีวิตจากการโจมตี"], passive-skills: ["&cLife Steal &7- เปลี่ยนความเสียหายบางส่วนเป็นพลังชีวิต"] }
+    DRAGONKIN: { description: ["นักรบทรงพลังที่สืบทอดพลังของมังกร"], passive-skills: ["&6Dragon Breath &7- การโจมตีสร้างความเสียหายไฟเพิ่มเติม"] }
+    DEMON: { description: ["เผ่าจากขุมนรกที่สร้างความเสียหายสูง"], passive-skills: ["&4Infernal Power &7- ความเสียหายเพิ่มขึ้นเมื่อ HP ต่ำ"] }
+    BOGWITCH: { description: ["แม่มดหนองน้ำที่เชี่ยวชาญด้านคำสาปและการควบคุม"], passive-skills: ["&5Bog Curse &7- การโจมตีมีโอกาสทำให้ศัตรูอ่อนแอ"] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7โหลดไฟล์ใหม่"

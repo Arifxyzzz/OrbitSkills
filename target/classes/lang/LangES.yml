@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Límite"
 menu:
   words: { unlocked: "&#B8F7D4Abierto", locked: "&#FFB6C8Bloqueado" }
+  races:
+    HUMAN: { description: ["Raza inicial equilibrada, sin fortalezas ni debilidades."] }
+    SLIME: { description: ["Cuerpo elástico resistente al retroceso."], passive-skills: ["&dRebound &7- devuelve ataques y reduce el daño.", "&dElastic Skin &7- retroceso reducido."] }
+    GUARDIAN: { description: ["Centinela oceánico resistente bajo el agua."], passive-skills: ["&bWater Breathing &7- respiración infinita bajo el agua.", "&dIron Scales &7- DEF y HP altos."] }
+    DWARF: { description: ["Maestro subterráneo de minería y fabricación."], passive-skills: ["&eHaste &7- velocidad de minería permanente.", "&eOre Instinct &7- botín de mineral adicional."] }
+    MERMAID: { description: ["Sanadora oceánica para resistencia y exploración."], passive-skills: ["&bWater Breathing &7- respiración infinita bajo el agua.", "&aOcean Bounty &7- EXP de pesca adicional."] }
+    ORC: { description: ["Guerrero salvaje con mucho daño y poca defensa."], passive-skills: ["&cBlood Fury &7- los golpes cuerpo a cuerpo causan Wither y daño extra.", "&dBerserker &7- te mueves más rápido tras matar."] }
+    ELF: { description: ["Arquero del bosque con flechas precisas y explosivas."], passive-skills: ["&cExplosive Arrow &7- las flechas explotan al impactar.", "&eMulti-Shot &7- dispara 2 flechas adicionales."] }
+    SULFURKIN: { description: ["Superviviente nacido del azufre que estalla tras golpes cuerpo a cuerpo."], passive-skills: ["&6Sulfur Eruption &7- los golpes explotan y ralentizan a enemigos cercanos.", "&dVolatile Skin &7- daño y HP extra de las cuevas de azufre."] }
+    TITAN: { description: ["Guerrero ancestral con gran fuerza y resistencia."], passive-skills: ["&cTitan Strength &7- daño y HP adicionales."] }
+    GOLEM: { description: ["Raza defensiva hecha de materiales resistentes."], passive-skills: ["&dStone Body &7- DEF alta y menos daño recibido."] }
+    KITSUNE: { description: ["Raza zorro ágil experta en velocidad y magia."], passive-skills: ["&dFox Trick &7- velocidad y evasión adicionales."] }
+    FROSTBORNE: { description: ["Raza de escarcha procedente de tierras heladas."], passive-skills: ["&bFrost Aura &7- ralentiza a los enemigos cercanos."] }
+    VAMPIRE: { description: ["Raza nocturna que recupera vida al atacar."], passive-skills: ["&cLife Steal &7- parte del daño se convierte en vida."] }
+    DRAGONKIN: { description: ["Guerrero poderoso que heredó el poder de los dragones."], passive-skills: ["&6Dragon Breath &7- los ataques causan daño de fuego adicional."] }
+    DEMON: { description: ["Raza del abismo con gran daño."], passive-skills: ["&4Infernal Power &7- más daño con poca vida."] }
+    BOGWITCH: { description: ["Bruja del pantano experta en maldiciones y control."], passive-skills: ["&5Bog Curse &7- los ataques pueden debilitar a los enemigos."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Recargar archivos"

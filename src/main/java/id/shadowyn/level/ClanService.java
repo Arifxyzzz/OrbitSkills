@@ -323,15 +323,23 @@ public final class ClanService {
 
     public List<String> descriptionLines(String clan) {
         String path = "clans." + clan + ".description";
+        String namespace = isGuild(clan) ? "menu.guilds." : "menu.races.";
+        List<String> localized = plugin.langList(namespace + clan + ".description", List.of());
+        if (!localized.isEmpty()) return localized;
         if (plugin.raceConfig().isList(path)) return plugin.raceConfig().getStringList(path);
+        if (plugin.clanConfig().isList(path)) return plugin.clanConfig().getStringList(path);
         if (plugin.getConfig().isList(path)) return plugin.getConfig().getStringList(path);
-        String description = plugin.raceConfig().getString(path, plugin.getConfig().getString(path, ""));
+        String description = plugin.raceConfig().getString(path, plugin.clanConfig().getString(path, plugin.getConfig().getString(path, "")));
         return description.isBlank() ? List.of() : List.of(description);
     }
 
     public List<String> passiveLines(String clan) {
         String path = "clans." + clan + ".passive-skills";
-        if (plugin.raceConfig().isList(path)) return plugin.raceConfig().getStringList(path);
+        String namespace = isGuild(clan) ? "menu.guilds." : "menu.races.";
+        List<String> localized = plugin.langList(namespace + clan + ".passive-skills", List.of());
+        if (!localized.isEmpty()) return localized;
+        if (plugin.raceConfig().isList(path)) return formatPassiveLines(plugin.raceConfig().getStringList(path));
+        if (plugin.clanConfig().isList(path)) return plugin.clanConfig().getStringList(path);
         if (plugin.getConfig().isList(path)) return plugin.getConfig().getStringList(path);
         List<String> lines = new ArrayList<>();
         addPercentLine(lines, clan, "damage-percent", "Semua damage");
@@ -353,6 +361,18 @@ public final class ClanService {
         }
         if (lines.isEmpty()) lines.add("&7Tidak ada efek pasif khusus.");
         return lines;
+    }
+
+    private boolean isGuild(String key) {
+        return plugin.clanConfig().isConfigurationSection("clans." + key)
+                && !plugin.raceConfig().isConfigurationSection("clans." + key);
+    }
+
+    private List<String> formatPassiveLines(List<String> lines) {
+        return lines.stream().map(line -> {
+            String normalized = line.replace(" — ", " - ").replace("--", "-");
+            return normalized;
+        }).toList();
     }
 
     private void addPercentLine(List<String> lines, String clan, String key, String label) {

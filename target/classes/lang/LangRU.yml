@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Лимит"
 menu:
   words: { unlocked: "&#B8F7D4Открыто", locked: "&#FFB6C8Закрыто" }
+  races:
+    HUMAN: { description: ["Сбалансированная стартовая раса без сильных и слабых сторон."] }
+    SLIME: { description: ["Эластичное тело, устойчивое к отбрасыванию."], passive-skills: ["&dRebound &7- отражает атаки и снижает урон.", "&dElastic Skin &7- уменьшает отбрасывание."] }
+    GUARDIAN: { description: ["Стойкий страж океана для подводных сражений."], passive-skills: ["&bWater Breathing &7- бесконечное дыхание под водой.", "&dIron Scales &7- высокий DEF и HP."] }
+    DWARF: { description: ["Подземный мастер добычи и ремесла."], passive-skills: ["&eHaste &7- постоянная скорость добычи.", "&eOre Instinct &7- дополнительная руда."] }
+    MERMAID: { description: ["Морской целитель для выживания и исследований."], passive-skills: ["&bWater Breathing &7- бесконечное дыхание под водой.", "&aOcean Bounty &7- дополнительный EXP за рыбалку."] }
+    ORC: { description: ["Дикий воин с высоким уроном и низкой защитой."], passive-skills: ["&cBlood Fury &7- удары в ближнем бою накладывают Wither и наносят дополнительный урон.", "&dBerserker &7- после убийства передвигается быстрее."] }
+    ELF: { description: ["Лесной лучник с точными взрывающимися стрелами."], passive-skills: ["&cExplosive Arrow &7- стрелы взрываются при попадании.", "&eMulti-Shot &7- выпускает 2 дополнительные стрелы."] }
+    SULFURKIN: { description: ["Выживший, рожденный из серы и взрывающийся после ударов в ближнем бою."], passive-skills: ["&6Sulfur Eruption &7- удары взрываются и замедляют ближайших врагов.", "&dVolatile Skin &7- дополнительный урон и HP из серных пещер."] }
+    TITAN: { description: ["Древний воин с огромной силой и выносливостью."], passive-skills: ["&cTitan Strength &7- дополнительный урон и HP."] }
+    GOLEM: { description: ["Оборонительная раса из прочных материалов."], passive-skills: ["&dStone Body &7- высокий DEF и снижение получаемого урона."] }
+    KITSUNE: { description: ["Ловкая лисья раса, искусная в скорости и магии."], passive-skills: ["&dFox Trick &7- дополнительная скорость и уклонение."] }
+    FROSTBORNE: { description: ["Ледяная раса из замерзших земель."], passive-skills: ["&bFrost Aura &7- замедляет ближайших врагов."] }
+    VAMPIRE: { description: ["Ночная раса, восстанавливающая здоровье атаками."], passive-skills: ["&cLife Steal &7- часть урона превращается в здоровье."] }
+    DRAGONKIN: { description: ["Могучий воин, унаследовавший силу драконов."], passive-skills: ["&6Dragon Breath &7- атаки наносят дополнительный огненный урон."] }
+    DEMON: { description: ["Раса из бездны с высоким уроном."], passive-skills: ["&4Infernal Power &7- урон увеличивается при низком здоровье."] }
+    BOGWITCH: { description: ["Болотная ведьма, искусная в проклятиях и контроле."], passive-skills: ["&5Bog Curse &7- атаки могут ослабить врагов."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Перезагрузить файлы"

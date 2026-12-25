@@ -581,6 +581,10 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
 
     public java.util.List<String> langList(String key, java.util.List<String> fallback) {
         if (langConfig != null && langConfig.isList(key)) return langConfig.getStringList(key);
+        if (langConfig != null && (key.startsWith("menu.races.") || key.startsWith("menu.guilds."))) {
+            String legacyKey = key.substring("menu.".length());
+            if (langConfig.isList(legacyKey)) return langConfig.getStringList(legacyKey);
+        }
         return fallback;
     }
 

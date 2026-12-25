@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Limit"
 menu:
   words: { unlocked: "&#B8F7D4Bukas", locked: "&#FFB6C8Sarado" }
+  races:
+    HUMAN: { description: ["Balanseng panimulang lahi na walang lakas o kahinaan."] }
+    SLIME: { description: ["Elastikong katawan na matibay laban sa knockback."], passive-skills: ["&dRebound &7- ibinabalik ang mga atake at binabawasan ang damage.", "&dElastic Skin &7- nababawasan ang knockback."] }
+    GUARDIAN: { description: ["Matibay na tagapagtanggol ng karagatan para sa laban sa ilalim ng tubig."], passive-skills: ["&bWater Breathing &7- walang hanggang paghinga sa ilalim ng tubig.", "&dIron Scales &7- mataas na DEF at HP."] }
+    DWARF: { description: ["Dalubhasa sa pagmimina at paggawa sa ilalim ng lupa."], passive-skills: ["&eHaste &7- permanenteng bilis sa pagmimina.", "&eOre Instinct &7- dagdag na ore loot."] }
+    MERMAID: { description: ["Tagapagpagaling ng karagatan para sa pagtitiis at paggalugad."], passive-skills: ["&bWater Breathing &7- walang hanggang paghinga sa ilalim ng tubig.", "&aOcean Bounty &7- dagdag na fishing EXP."] }
+    ORC: { description: ["Mabangis na mandirigma na mataas ang damage ngunit mababa ang defense."], passive-skills: ["&cBlood Fury &7- nagdudulot ng Wither at dagdag na damage ang melee hit.", "&dBerserker &7- mas mabilis gumalaw pagkatapos pumatay."] }
+    ELF: { description: ["Mamamana ng kagubatan na gumagamit ng tumpak at sumasabog na palaso."], passive-skills: ["&cExplosive Arrow &7- sumasabog ang palaso kapag tumama.", "&eMulti-Shot &7- nagpapaputok ng 2 dagdag na palaso."] }
+    SULFURKIN: { description: ["Nakaligtas na isinilang sa sulfur na sumasabog pagkatapos ng melee hit."], passive-skills: ["&6Sulfur Eruption &7- sumasabog ang melee hit at nagpapabagal ng kalapit na kaaway.", "&dVolatile Skin &7- dagdag na damage at HP mula sa sulfur caves."] }
+    TITAN: { description: ["Sinaunang mandirigma na may napakalaking lakas at tibay."], passive-skills: ["&cTitan Strength &7- dagdag na damage at HP."] }
+    GOLEM: { description: ["Defensive na lahi na gawa sa matitibay na materyales."], passive-skills: ["&dStone Body &7- mataas na DEF at mas kaunting damage."] }
+    KITSUNE: { description: ["Maliksi at mahiwagang lahi ng fox."], passive-skills: ["&dFox Trick &7- dagdag na bilis at pag-iwas."] }
+    FROSTBORNE: { description: ["Lahi ng yelo mula sa nagyeyelong lupain."], passive-skills: ["&bFrost Aura &7- pinapabagal ang mga kaaway sa paligid."] }
+    VAMPIRE: { description: ["Lahi ng gabi na nagpapagaling sa pamamagitan ng pag-atake."], passive-skills: ["&cLife Steal &7- nagiging buhay ang bahagi ng damage."] }
+    DRAGONKIN: { description: ["Makapangyarihang mandirigma na nagmana ng lakas ng dragon."], passive-skills: ["&6Dragon Breath &7- dagdag na fire damage ang mga atake."] }
+    DEMON: { description: ["Lahi mula sa kailaliman na may mataas na damage."], passive-skills: ["&4Infernal Power &7- mas mataas ang damage kapag mababa ang HP."] }
+    BOGWITCH: { description: ["Mangkukulam ng latian na mahusay sa curse at control."], passive-skills: ["&5Bog Curse &7- maaaring pahinain ng atake ang mga kaaway."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7I-reload ang files"

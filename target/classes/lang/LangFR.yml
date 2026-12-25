@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Limite"
 menu:
   words: { unlocked: "&#B8F7D4Ouvert", locked: "&#FFB6C8Verrouillé" }
+  races:
+    HUMAN: { description: ["Race de départ équilibrée, sans force ni faiblesse."] }
+    SLIME: { description: ["Corps élastique résistant au recul."], passive-skills: ["&dRebound &7- renvoie les attaquants et réduit les dégâts.", "&dElastic Skin &7- recul réduit."] }
+    GUARDIAN: { description: ["Sentinelle océanique résistante sous l'eau."], passive-skills: ["&bWater Breathing &7- respiration infinie sous l'eau.", "&dIron Scales &7- DEF et HP élevés."] }
+    DWARF: { description: ["Maître souterrain de l'extraction et de l'artisanat."], passive-skills: ["&eHaste &7- vitesse d'extraction permanente.", "&eOre Instinct &7- butin de minerai supplémentaire."] }
+    MERMAID: { description: ["Soigneuse océanique pour la survie et l'exploration."], passive-skills: ["&bWater Breathing &7- respiration infinie sous l'eau.", "&aOcean Bounty &7- EXP de pêche supplémentaire."] }
+    ORC: { description: ["Guerrier sauvage avec beaucoup de dégâts et peu de défense."], passive-skills: ["&cBlood Fury &7- les coups de mêlée infligent Wither et des dégâts bonus.", "&dBerserker &7- déplacement plus rapide après un meurtre."] }
+    ELF: { description: ["Archer forestier aux flèches précises et explosives."], passive-skills: ["&cExplosive Arrow &7- les flèches explosent à l'impact.", "&eMulti-Shot &7- tire 2 flèches supplémentaires."] }
+    SULFURKIN: { description: ["Survivant du soufre qui explose après les coups de mêlée."], passive-skills: ["&6Sulfur Eruption &7- les coups explosent et ralentissent les ennemis proches.", "&dVolatile Skin &7- dégâts et HP supplémentaires des grottes de soufre."] }
+    TITAN: { description: ["Guerrier ancien doté d'une force et d'une endurance immenses."], passive-skills: ["&cTitan Strength &7- dégâts et HP supplémentaires."] }
+    GOLEM: { description: ["Race défensive composée de matériaux résistants."], passive-skills: ["&dStone Body &7- DEF élevée et dégâts reçus réduits."] }
+    KITSUNE: { description: ["Race de renard agile experte en vitesse et magie."], passive-skills: ["&dFox Trick &7- vitesse et esquive supplémentaires."] }
+    FROSTBORNE: { description: ["Race glaciale venue de terres gelées."], passive-skills: ["&bFrost Aura &7- ralentit les ennemis proches."] }
+    VAMPIRE: { description: ["Race nocturne qui récupère de la vie en attaquant."], passive-skills: ["&cLife Steal &7- une partie des dégâts devient des PV."] }
+    DRAGONKIN: { description: ["Guerrier puissant héritier du pouvoir des dragons."], passive-skills: ["&6Dragon Breath &7- les attaques infligent des dégâts de feu supplémentaires."] }
+    DEMON: { description: ["Race des abysses infligeant de lourds dégâts."], passive-skills: ["&4Infernal Power &7- dégâts augmentés avec peu de vie."] }
+    BOGWITCH: { description: ["Sorcière des marais experte en malédictions et contrôle."], passive-skills: ["&5Bog Curse &7- les attaques peuvent affaiblir les ennemis."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Recharger les fichiers"

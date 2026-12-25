@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8已到限制"
 menu:
   words: { unlocked: "&#B8F7D4已开启", locked: "&#FFB6C8已锁定" }
+  races:
+    HUMAN: { description: ["均衡的初始种族，没有优点也没有缺点。"] }
+    SLIME: { description: ["富有弹性的身体，抗击退。"], passive-skills: ["&dRebound &7- 弹回攻击并减少伤害。", "&dElastic Skin &7- 减少击退。"] }
+    GUARDIAN: { description: ["强大的海洋守卫，擅长水下战斗。"], passive-skills: ["&bWater Breathing &7- 水下无限呼吸。", "&dIron Scales &7- 高 DEF 和 HP。"] }
+    DWARF: { description: ["地下采矿与制作大师。"], passive-skills: ["&eHaste &7- 永久采矿速度。", "&eOre Instinct &7- 额外矿石掉落。"] }
+    MERMAID: { description: ["擅长持续作战与探索的海洋治疗者。"], passive-skills: ["&bWater Breathing &7- 水下无限呼吸。", "&aOcean Bounty &7- 额外钓鱼 EXP。"] }
+    ORC: { description: ["高伤害、低防御的野蛮战士。"], passive-skills: ["&cBlood Fury &7- 近战攻击施加 Wither 并造成额外伤害。", "&dBerserker &7- 击杀后移动更快。"] }
+    ELF: { description: ["使用精准爆炸箭的森林弓手。"], passive-skills: ["&cExplosive Arrow &7- 箭矢命中时爆炸。", "&eMulti-Shot &7- 发射 2 支额外箭矢。"] }
+    SULFURKIN: { description: ["硫磺诞生的幸存者，近战攻击后会爆发。"], passive-skills: ["&6Sulfur Eruption &7- 近战攻击爆炸并减速附近敌人。", "&dVolatile Skin &7- 从硫磺洞穴获得额外伤害和 HP。"] }
+    TITAN: { description: ["拥有巨大力量和耐久的远古战士。"], passive-skills: ["&cTitan Strength &7- 获得额外伤害和 HP。"] }
+    GOLEM: { description: ["由坚固材料组成的防御型种族。"], passive-skills: ["&dStone Body &7- 高 DEF 并减少受到的伤害。"] }
+    KITSUNE: { description: ["灵巧的狐族，擅长速度和法术。"], passive-skills: ["&dFox Trick &7- 获得额外速度和闪避。"] }
+    FROSTBORNE: { description: ["来自寒冰之地的冰霜种族。"], passive-skills: ["&bFrost Aura &7- 使附近敌人减速。"] }
+    VAMPIRE: { description: ["通过攻击敌人恢复生命的夜之种族。"], passive-skills: ["&cLife Steal &7- 伤害的一部分转化为生命。"] }
+    DRAGONKIN: { description: ["继承巨龙力量的强大战士。"], passive-skills: ["&6Dragon Breath &7- 攻击造成额外火焰伤害。"] }
+    DEMON: { description: ["来自深渊的高伤害种族。"], passive-skills: ["&4Infernal Power &7- 低生命值时伤害提高。"] }
+    BOGWITCH: { description: ["沼泽巫师，擅长诅咒和控制。"], passive-skills: ["&5Bog Curse &7- 攻击有几率削弱敌人。"] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7重载文件"

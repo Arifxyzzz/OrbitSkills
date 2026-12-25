@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.3.1 — Guild Menu, Localization & Progress UI
+
+This release refines the Guild interface, improves localized descriptions, and updates the progress bar while preserving familiar English names for common stats and menu items.
+
+### Added
+- **Guild menu resource** — Renamed the canonical menu resource from `menu/Clan.yml` to `menu/Guild.yml`.
+- **Guild menu migration** — Existing customized `menu/Clan.yml` files are copied to `menu/Guild.yml` automatically when the new file does not exist.
+- **Guild detail lore** — Guild entries now show rarity, chance, stat bonuses, description lines, and ability/passive lines.
+- **Sulfur Order details** — Added description and ability lore for `SULFUR_ORDER`, including Damage +3%, Health +3%, Defense +2%, and Potion Healing +2%.
+- **Localized Guide lore** — Guide explanations for leveling, Stat Points, fragments, races, Guilds, classes, and the leaderboard now use language files.
+
+### Changed
+- **Progress bar** — The Main menu progress bar now appears at the bottom of the profile lore and uses fourteen Unicode `▛` segments with separate active and inactive colors.
+- **Localization fallback** — English locale values are loaded as the base, then the selected language overrides available keys without leaving missing text blank.
+- **Common names remain English** — Common stat names such as `Power`, `Defense`, `Health`, `Alchemy`, `Fighting`, and `Archery`, along with common menu/item names, remain in English. Explanations, descriptions, lore, and system messages can still be translated.
+- **Version metadata** — Maven, Gradle, and `plugin.yml` now report version `1.3.1`.
+
+### Compatibility
+- Existing `Clan.yml` menu customizations are preserved during the first startup after upgrading.
+- Legacy Clan commands, placeholders, and internal compatibility paths remain available.
+- The plugin remains compiled for Java 21 and Paper API 1.21.1.
+
 ## v1.3.0 — Cross-Version Grinding, Races & Guilds
 
 This release expands the grinding system and adds new identities while keeping the plugin compiled against the Paper 1.21.1 API for broad server compatibility.

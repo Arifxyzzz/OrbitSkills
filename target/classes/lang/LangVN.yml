@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Giới Hạn"
 menu:
   words: { unlocked: "&#B8F7D4Mở", locked: "&#FFB6C8Khóa" }
+  races:
+    HUMAN: { description: ["Chủng tộc khởi đầu cân bằng, không có điểm mạnh hay điểm yếu."] }
+    SLIME: { description: ["Cơ thể đàn hồi, kháng hất văng."], passive-skills: ["&dRebound &7- bật lại đòn đánh và giảm sát thương.", "&dElastic Skin &7- giảm hất văng."] }
+    GUARDIAN: { description: ["Người bảo vệ đại dương bền bỉ cho chiến đấu dưới nước."], passive-skills: ["&bWater Breathing &7- hô hấp vô hạn dưới nước.", "&dIron Scales &7- DEF và HP cao."] }
+    DWARF: { description: ["Bậc thầy khai khoáng và chế tạo dưới lòng đất."], passive-skills: ["&eHaste &7- tốc độ khai khoáng vĩnh viễn.", "&eOre Instinct &7- nhận thêm quặng."] }
+    MERMAID: { description: ["Người chữa trị đại dương, giỏi giao tranh lâu dài và khám phá."], passive-skills: ["&bWater Breathing &7- hô hấp vô hạn dưới nước.", "&aOcean Bounty &7- thêm EXP câu cá."] }
+    ORC: { description: ["Chiến binh man rợ có sát thương cao nhưng phòng thủ thấp."], passive-skills: ["&cBlood Fury &7- đòn cận chiến gây Wither và sát thương thêm.", "&dBerserker &7- di chuyển nhanh hơn sau khi hạ gục."] }
+    ELF: { description: ["Cung thủ rừng sử dụng những mũi tên chính xác và phát nổ."], passive-skills: ["&cExplosive Arrow &7- mũi tên phát nổ khi trúng mục tiêu.", "&eMulti-Shot &7- bắn thêm 2 mũi tên."] }
+    SULFURKIN: { description: ["Kẻ sống sót sinh ra từ lưu huỳnh, phát nổ sau đòn cận chiến."], passive-skills: ["&6Sulfur Eruption &7- đòn cận chiến phát nổ và làm chậm kẻ địch gần đó.", "&dVolatile Skin &7- thêm sát thương và HP từ hang lưu huỳnh."] }
+    TITAN: { description: ["Chiến binh cổ đại với sức mạnh và độ bền khổng lồ."], passive-skills: ["&cTitan Strength &7- thêm sát thương và HP."] }
+    GOLEM: { description: ["Chủng tộc phòng thủ được tạo từ vật liệu cứng cáp."], passive-skills: ["&dStone Body &7- DEF cao và giảm sát thương nhận vào."] }
+    KITSUNE: { description: ["Chủng tộc cáo nhanh nhẹn, giỏi tốc độ và phép thuật."], passive-skills: ["&dFox Trick &7- thêm tốc độ và né tránh."] }
+    FROSTBORNE: { description: ["Chủng tộc băng giá đến từ vùng đất lạnh giá."], passive-skills: ["&bFrost Aura &7- làm chậm kẻ địch ở gần."] }
+    VAMPIRE: { description: ["Chủng tộc bóng đêm hồi phục sinh lực qua đòn đánh."], passive-skills: ["&cLife Steal &7- chuyển một phần sát thương thành sinh lực."] }
+    DRAGONKIN: { description: ["Chiến binh mạnh mẽ thừa hưởng sức mạnh của rồng."], passive-skills: ["&6Dragon Breath &7- đòn đánh gây thêm sát thương lửa."] }
+    DEMON: { description: ["Chủng tộc vực thẳm có sát thương cao."], passive-skills: ["&4Infernal Power &7- tăng sát thương khi HP thấp."] }
+    BOGWITCH: { description: ["Phù thủy đầm lầy giỏi nguyền rủa và khống chế."], passive-skills: ["&5Bog Curse &7- đòn đánh có thể làm kẻ địch suy yếu."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Tải lại file"

@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8Limit"
 menu:
   words: { unlocked: "&#B8F7D4Offen", locked: "&#FFB6C8Gesperrt" }
+  races:
+    HUMAN: { description: ["Ausgeglichene Startrasse ohne Stärken oder Schwächen."] }
+    SLIME: { description: ["Elastischer Körper mit Rückstoßresistenz."], passive-skills: ["&dRebound &7- wirft Angreifer zurück und verringert Schaden.", "&dElastic Skin &7- Rückstoß reduziert."] }
+    GUARDIAN: { description: ["Zäher Wächter des Ozeans für Kämpfe unter Wasser."], passive-skills: ["&bWater Breathing &7- unendlicher Atem unter Wasser.", "&dIron Scales &7- hohe DEF und HP."] }
+    DWARF: { description: ["Meister des Untergrunds für Bergbau und Handwerk."], passive-skills: ["&eHaste &7- dauerhafte Abbaugeschwindigkeit.", "&eOre Instinct &7- zusätzliche Erzbeute."] }
+    MERMAID: { description: ["Heilerin des Ozeans für Ausdauer und Erkundung."], passive-skills: ["&bWater Breathing &7- unendlicher Atem unter Wasser.", "&aOcean Bounty &7- zusätzliche Angel-EXP."] }
+    ORC: { description: ["Wilder Krieger mit hohem Schaden und niedriger Verteidigung."], passive-skills: ["&cBlood Fury &7- Nahkampftreffer verursachen Wither und Bonusschaden.", "&dBerserker &7- nach einem Kill schneller bewegen."] }
+    ELF: { description: ["Waldschütze mit präzisen und explosiven Pfeilen."], passive-skills: ["&cExplosive Arrow &7- Pfeile explodieren beim Treffer.", "&eMulti-Shot &7- feuert 2 zusätzliche Pfeile."] }
+    SULFURKIN: { description: ["Überlebender aus Schwefel, der nach Nahkampftreffern ausbricht."], passive-skills: ["&6Sulfur Eruption &7- Nahkampftreffer sprengen und verlangsamen Gegner.", "&dVolatile Skin &7- zusätzlicher Schaden und HP aus Schwefelhöhlen."] }
+    TITAN: { description: ["Uralter Krieger mit enormer Stärke und Ausdauer."], passive-skills: ["&cTitan Strength &7- zusätzlicher Schaden und HP."] }
+    GOLEM: { description: ["Defensive Rasse aus widerstandsfähigem Material."], passive-skills: ["&dStone Body &7- hohe DEF und weniger erlittener Schaden."] }
+    KITSUNE: { description: ["Geschickte Fuchsrasse mit Geschwindigkeit und Magie."], passive-skills: ["&dFox Trick &7- zusätzliche Geschwindigkeit und Ausweichen."] }
+    FROSTBORNE: { description: ["Frostrasse aus eisigen Ländern."], passive-skills: ["&bFrost Aura &7- verlangsamt nahe Gegner."] }
+    VAMPIRE: { description: ["Nachtvolk, das sich durch Angriffe heilt."], passive-skills: ["&cLife Steal &7- ein Teil des Schadens heilt dich."] }
+    DRAGONKIN: { description: ["Starker Krieger mit der Macht der Drachen."], passive-skills: ["&6Dragon Breath &7- Angriffe verursachen zusätzlichen Feuerschaden."] }
+    DEMON: { description: ["Schadensstarke Rasse aus dem Abgrund."], passive-skills: ["&4Infernal Power &7- mehr Schaden bei niedriger Gesundheit."] }
+    BOGWITCH: { description: ["Sumpfhexe, spezialisiert auf Flüche und Kontrolle."], passive-skills: ["&5Bog Curse &7- Angriffe können Gegner schwächen."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Dateien neu laden"

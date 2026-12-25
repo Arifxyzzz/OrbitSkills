@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8제한"
 menu:
   words: { unlocked: "&#B8F7D4개방", locked: "&#FFB6C8잠금" }
+  races:
+    HUMAN: { description: ["장점과 약점이 없는 균형 잡힌 시작 종족입니다."] }
+    SLIME: { description: ["넉백에 강한 탄력 있는 몸입니다."], passive-skills: ["&dRebound &7- 공격을 튕겨내고 피해를 줄입니다.", "&dElastic Skin &7- 넉백이 감소합니다."] }
+    GUARDIAN: { description: ["수중 전투에 강한 바다의 수호자입니다."], passive-skills: ["&bWater Breathing &7- 물속에서 무한 호흡합니다.", "&dIron Scales &7- 높은 DEF와 HP를 얻습니다."] }
+    DWARF: { description: ["채굴과 제작에 능한 지하의 장인입니다."], passive-skills: ["&eHaste &7- 영구 채굴 속도 증가.", "&eOre Instinct &7- 광석을 추가로 획득합니다."] }
+    MERMAID: { description: ["지속 전투와 탐험에 강한 바다의 치유자입니다."], passive-skills: ["&bWater Breathing &7- 물속에서 무한 호흡합니다.", "&aOcean Bounty &7- 낚시 EXP를 추가로 얻습니다."] }
+    ORC: { description: ["높은 피해와 낮은 방어력을 가진 야만 전사입니다."], passive-skills: ["&cBlood Fury &7- 근접 공격이 Wither와 추가 피해를 줍니다.", "&dBerserker &7- 처치 후 더 빠르게 이동합니다."] }
+    ELF: { description: ["정확하고 폭발하는 화살을 사용하는 숲의 궁수입니다."], passive-skills: ["&cExplosive Arrow &7- 화살이 적중 시 폭발합니다.", "&eMulti-Shot &7- 화살 2개를 추가로 발사합니다."] }
+    SULFURKIN: { description: ["근접 공격 후 폭발하는 유황 태생의 생존자입니다."], passive-skills: ["&6Sulfur Eruption &7- 근접 공격이 폭발하며 주변 적을 느리게 합니다.", "&dVolatile Skin &7- 유황 동굴에서 추가 피해와 HP를 얻습니다."] }
+    TITAN: { description: ["강력한 힘과 내구력을 지닌 고대 전사입니다."], passive-skills: ["&cTitan Strength &7- 추가 피해와 HP를 얻습니다."] }
+    GOLEM: { description: ["튼튼한 재료로 이루어진 방어형 종족입니다."], passive-skills: ["&dStone Body &7- 높은 DEF와 피해 감소를 얻습니다."] }
+    KITSUNE: { description: ["속도와 마법에 능한 민첩한 여우 종족입니다."], passive-skills: ["&dFox Trick &7- 추가 속도와 회피를 얻습니다."] }
+    FROSTBORNE: { description: ["얼어붙은 땅에서 온 서리 종족입니다."], passive-skills: ["&bFrost Aura &7- 주변 적을 느리게 합니다."] }
+    VAMPIRE: { description: ["공격으로 생명력을 회복하는 밤의 종족입니다."], passive-skills: ["&cLife Steal &7- 피해 일부를 생명력으로 바꿉니다."] }
+    DRAGONKIN: { description: ["용의 힘을 물려받은 강력한 전사입니다."], passive-skills: ["&6Dragon Breath &7- 공격이 추가 화염 피해를 줍니다."] }
+    DEMON: { description: ["높은 피해를 주는 심연의 종족입니다."], passive-skills: ["&4Infernal Power &7- 체력이 낮을 때 피해가 증가합니다."] }
+    BOGWITCH: { description: ["저주와 제어에 능한 늪의 마녀입니다."], passive-skills: ["&5Bog Curse &7- 공격이 적을 약화할 수 있습니다."] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7파일 다시 불러오기"

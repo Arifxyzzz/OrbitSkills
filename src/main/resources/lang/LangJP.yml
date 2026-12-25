@@ -28,6 +28,23 @@ messages:
   auto-reroll-limit: "&#FFB6C8制限"
 menu:
   words: { unlocked: "&#B8F7D4開放", locked: "&#FFB6C8ロック" }
+  races:
+    HUMAN: { description: ["長所も短所もない、バランスの取れた初期種族。"] }
+    SLIME: { description: ["ノックバックに強い弾力性のある体。"], passive-skills: ["&dRebound &7- 攻撃を跳ね返し、ダメージを減らす。", "&dElastic Skin &7- ノックバックを軽減。"] }
+    GUARDIAN: { description: ["水中戦闘を得意とする強力な海の守護者。"], passive-skills: ["&bWater Breathing &7- 水中で無限に呼吸できる。", "&dIron Scales &7- 高い DEF と HP。"] }
+    DWARF: { description: ["採掘とクラフトを極めた地下の職人。"], passive-skills: ["&eHaste &7- 常時採掘速度上昇。", "&eOre Instinct &7- 鉱石の追加ドロップ。"] }
+    MERMAID: { description: ["持久戦と探索に優れた海のヒーラー。"], passive-skills: ["&bWater Breathing &7- 水中で無限に呼吸できる。", "&aOcean Bounty &7- 釣り EXP を追加獲得。"] }
+    ORC: { description: ["高いダメージと低い防御力を持つ野蛮な戦士。"], passive-skills: ["&cBlood Fury &7- 近接攻撃で Wither と追加ダメージを与える。", "&dBerserker &7- キル後に移動速度上昇。"] }
+    ELF: { description: ["正確で爆発する矢を使う森の射手。"], passive-skills: ["&cExplosive Arrow &7- 矢が命中時に爆発する。", "&eMulti-Shot &7- 追加の矢を 2 本発射。"] }
+    SULFURKIN: { description: ["近接攻撃の後に爆発する硫黄生まれの生存者。"], passive-skills: ["&6Sulfur Eruption &7- 近接攻撃が爆発し、周囲の敵を遅くする。", "&dVolatile Skin &7- 硫黄洞窟から追加のダメージと HP を得る。"] }
+    TITAN: { description: ["巨大な力と耐久力を持つ古代の戦士。"], passive-skills: ["&cTitan Strength &7- ダメージと HP が増加。"] }
+    GOLEM: { description: ["頑丈な素材でできた防御型の種族。"], passive-skills: ["&dStone Body &7- 高い DEF と受けるダメージ軽減。"] }
+    KITSUNE: { description: ["速度と魔法を得意とする俊敏な狐族。"], passive-skills: ["&dFox Trick &7- 速度と回避が増加。"] }
+    FROSTBORNE: { description: ["氷の大地から来た凍気の種族。"], passive-skills: ["&bFrost Aura &7- 周囲の敵を遅くする。"] }
+    VAMPIRE: { description: ["攻撃で生命力を回復する夜の種族。"], passive-skills: ["&cLife Steal &7- ダメージの一部を生命力に変換。"] }
+    DRAGONKIN: { description: ["ドラゴンの力を受け継いだ強力な戦士。"], passive-skills: ["&6Dragon Breath &7- 攻撃に追加の火炎ダメージ。"] }
+    DEMON: { description: ["高いダメージを持つ深淵の種族。"], passive-skills: ["&4Infernal Power &7- HP が低いほどダメージ上昇。"] }
+    BOGWITCH: { description: ["呪いと拘束を得意とする沼の魔女。"], passive-skills: ["&5Bog Curse &7- 攻撃で敵を弱体化することがある。"] }
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7ファイルを再読み込み"

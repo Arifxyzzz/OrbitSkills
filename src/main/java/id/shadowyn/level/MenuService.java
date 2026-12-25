@@ -134,14 +134,14 @@ public final class MenuService implements Listener {
                         "&dProfile &8| &f{player}",
                         "&7Lv &f{level} &8| &7EXP &f{exp}/{needed_exp}",
                         "&7Total &f{progress_percent}%",
-                        "{progress_bar}",
                         "&7SP &f{stats_point} &8| &7Used &f{used_point}",
                         "&7Race &f{race} &8| &7Clan &f{clan}",
                         "{line}",
                         "&cDMG &f+{melee_damage} &8| &eArrow &f+{projectile_damage}",
                         "&bHP &f{max_health} &8| &9DEF &f{defense}",
                         "&aHeal &f{potion_heal}",
-                        "{line}"
+                        "{line}",
+                        "{progress_bar}"
                 ), vars)));
         int index = 0;
         for (StatType type : StatType.values()) {
@@ -197,7 +197,7 @@ public final class MenuService implements Listener {
             // Read name/lore from YAML; null name = don't set display name
             String rawName = plugin.pageConfig().getString(ipath(key) + ".name", null);
             String name = rawName == null || rawName.isBlank() ? null : replace(rawName, vars);
-            List<String> rawLore = plugin.pageConfig().getStringList(ipath(key) + ".lore");
+            List<String> rawLore = resolveLanguageMarkers(plugin.pageConfig().getStringList(ipath(key) + ".lore"));
             List<String> lore = new ArrayList<>();
             for (String line : rawLore) lore.add(replace(line, vars));
             ItemStack item = configItem(key, name, lore);
@@ -223,12 +223,21 @@ public final class MenuService implements Listener {
 
     private List<String> pageLore(String key, Map<String, String> vars) {
         List<String> configured = plugin.pageConfig().getStringList(ipath(key) + ".lore");
-        String languageKey = configured.size() == 1 && configured.get(0).startsWith("@lang:")
-            ? configured.get(0).substring("@lang:".length()) : null;
-        List<String> source = languageKey == null ? configured : plugin.langList(languageKey, configured);
-        return source.stream()
+        return resolveLanguageMarkers(configured).stream()
                 .map(line -> replace(line, vars))
                 .toList();
+    }
+
+    private List<String> resolveLanguageMarkers(List<String> lines) {
+        List<String> resolved = new ArrayList<>();
+        for (String line : lines) {
+            if (line != null && line.startsWith("@lang:")) {
+                resolved.addAll(plugin.langList(line.substring("@lang:".length()), List.of()));
+            } else {
+                resolved.add(line);
+            }
+        }
+        return resolved;
     }
 
     public void openStatDetail(Player player, StatType type) {
@@ -410,18 +419,28 @@ public final class MenuService implements Listener {
     }
 
     public void openGuild(Player player) {
+        openGuild(player, 1);
+    }
+
+    public void openGuild(Player player, int page) {
         PlayerProfile profile = plugin.data().get(player);
         List<String> guilds = plugin.clans().guildKeys();
         Map<String, String> vars = commonVars(player, profile);
-        Inventory inv = Bukkit.createInventory(null, menuSize("guild", 36), Text.item(t(GUILD_TITLE, "Guilds", vars)));
+        int perPage = 14;
+        int maxPage = Math.max(1, (int) Math.ceil(guilds.size() / (double) perPage));
+        page = Math.max(1, Math.min(maxPage, page));
+        vars.put("page", String.valueOf(page));
+        vars.put("max_page", String.valueOf(maxPage));
+        Inventory inv = Bukkit.createInventory(null, menuSize("guild", 36), Text.item(t(GUILD_TITLE, "Guilds {page}", vars)));
         beginMenu("guild");
         fill(inv);
         int currentSlot = menuSlot("guild", "current-slot", 4);
         Map<String, String> currentVars = guildVars(profile.guildClan());
         inv.setItem(currentSlot, guildItem(profile.guildClan(), "guild-current", t("menu.guild.current.name", "&aCurrent Guild: &f{clan}", currentVars), currentGuildLore(profile.guildClan())));
         int[] gSlots = menuSlots("guild", "entry-slots", new int[]{10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25});
-        for (int i = 0; i < Math.min(guilds.size(), gSlots.length); i++) {
-            String guild = guilds.get(i);
+        int start = (page - 1) * perPage;
+        for (int i = 0; i < perPage && start + i < guilds.size() && i < gSlots.length; i++) {
+            String guild = guilds.get(start + i);
             inv.setItem(gSlots[i], guildItem(guild, "guild-entry", t("menu.guild.entry.name", "&a{clan}", guildVars(guild)), guildLore(guild)));
         }
         int need = plugin.fragments().cost(FragmentService.CLANS, 3);
@@ -434,16 +453,28 @@ public final class MenuService implements Listener {
         placeConfigItem(inv, "guild-reroll", "menus.guild.items.reroll.slot", 29, t("menu.guild.reroll.name", "&aReroll", rerollVars), tl("menu.guild.reroll.lore", List.of("&7Cost &f{cost}"), rerollVars));
         addAutoGuildControls(player, inv, rerollVars);
         placeConfigItem(inv, "guild-back", "menus.guild.items.back.slot", 31, t("menu.nav.back.name", "&dBack"), tl("menu.nav.back.lore", List.of("&7Stats")));
+        if (page > 1) {
+            int previousSlot = pageItemSlot("guild-nav-previous", "menus.guild.prev-slot", 28);
+            Map<String, String> navVars = Map.of("page", String.valueOf(page - 1));
+            inv.setItem(previousSlot, item(Material.FIREWORK_ROCKET, t("menu.nav.previous.name", "&dPrevious", navVars), tl("menu.nav.previous.lore", List.of("&7Page {page}"), navVars)));
+        }
+        if (page < maxPage) {
+            int nextSlot = pageItemSlot("guild-nav-next", "menus.guild.next-slot", 34);
+            Map<String, String> navVars = Map.of("page", String.valueOf(page + 1));
+            inv.setItem(nextSlot, item(Material.FIREWORK_ROCKET, t("menu.nav.next.name", "&dNext", navVars), tl("menu.nav.next.lore", List.of("&7Page {page}"), navVars)));
+        }
         finishMenu(inv, player);
     }
 
     private List<String> guildLore(String guild) {
-        return tl("menu.guild.lore", List.of(
+        List<String> lore = expandClanLore(tl("menu.guild.lore", List.of(
                 "&7{clan_rarity} &8| &f{clan_chance}%",
                 "&cDMG &f{damage}% &8| &bHP &f{health}%",
                 "&9DEF &f{defense}% &8| &aHeal &f{potion_heal}%",
                 "&eArchery &f{projectile}% &8| &cFighting &f{melee}%"
-        ), guildVars(guild));
+        )), guild);
+        Map<String, String> vars = guildVars(guild);
+        return lore.stream().map(line -> replace(line, vars)).toList();
     }
 
     private List<String> currentGuildLore(String guild) {
@@ -520,13 +551,15 @@ public final class MenuService implements Listener {
         // ── Guild/Clans menu: open-command for back, dynamic for reroll/auto ──
         } else if (title.contains(guildTitle)) {
             if (tryOpenCommand(player, clickedSlot)) return;
-            if (isItemVisible("guild-reroll") && clickedSlot == itemSlot("guild-reroll", "menus.guild.items.reroll.slot", 29) && plugin.clans().rerollGuild(player)) openGuild(player);
+            int page = titlePage(title);
+            if (isItemVisible("guild-reroll") && clickedSlot == itemSlot("guild-reroll", "menus.guild.items.reroll.slot", 29) && plugin.clans().rerollGuild(player)) openGuild(player, page);
             else if (isItemVisible("guild-auto") && clickedSlot == itemSlot("guild-auto", "menus.guild.items.auto.slot", 32)) {
-                if (plugin.clans().autoRerollGuild(player, guildAutoTarget(player)) != null) openGuild(player);
+                if (plugin.clans().autoRerollGuild(player, guildAutoTarget(player)) != null) openGuild(player, page);
             } else if (isItemVisible("guild-auto-toggle") && clickedSlot == itemSlot("guild-auto-toggle", "menus.guild.items.auto-toggle.slot", 33)) {
                 guildAutoTargets.put(player.getUniqueId(), nextAutoTarget(guildAutoTarget(player)));
-                openGuild(player);
-            }
+                openGuild(player, page);
+            } else if (clickedSlot == pageItemSlot("guild-nav-previous", "menus.guild.prev-slot", 28)) openGuild(player, page - 1);
+            else if (clickedSlot == pageItemSlot("guild-nav-next", "menus.guild.next-slot", 34)) openGuild(player, page + 1);
 
         // ── Leaderboard: open-command for back, dynamic for page nav ──
         } else if (title.contains(leaderboardTitle)) {
@@ -1056,9 +1089,8 @@ public final class MenuService implements Listener {
         } else {
             raw = plugin.pageConfig().isList(key) ? plugin.pageConfig().getStringList(key) : plugin.langList(key, fallback);
         }
-        if (raw.size() == 1 && raw.get(0).startsWith("@lang:")) {
-            raw = plugin.langList(raw.get(0).substring("@lang:".length()), fallback);
-        }
+        raw = resolveLanguageMarkers(raw);
+        if (raw.isEmpty()) raw = fallback;
         List<String> lines = new ArrayList<>();
         for (String line : raw) lines.add(replace(line, vars));
         return lines;
