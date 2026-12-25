@@ -237,3 +237,82 @@ clans:
     - '&5Hell Strike &7— lightning strikes target for &c+30 &7bonus damage & slows (6s cooldown).'
     - '&cDemonic Power &7— highest damage bonus, but fragile.'
     - '&dShadow Speed &7— move faster after a kill.'
+
+  SULFURKIN:
+    display-name: '&#FFB84DSulfurkin'
+    rarity: MYTHIC
+    material: PAPER
+    custom-model-data: 15172
+    weight: 45
+    damage-percent: 12
+    health-percent: 8
+    defense-percent: 4
+    sulfurkin-erupt: true
+    description:
+    - Sulfur-born survivor — erupts after melee hits.
+    passive-skills:
+    - '&6Sulfur Eruption &7— melee hits burst nearby enemies and slow them.'
+    - '&dVolatile Skin &7— extra damage and HP from sulfur caves.'
+
+  BOGWITCH:
+    display-name: '&#6B8068Bogwitch'
+    rarity: MYTHIC
+    material: PAPER
+    custom-model-data: 15173
+    weight: 40
+    damage-percent: 6
+    health-percent: 4
+    defense-percent: 2
+    archer-percent: 12
+    description:
+    - Bogged-born hunter — poison arrows and marsh survival.
+    passive-skills:
+    - '&2Toxic Arrow &7— projectile hits poison enemies and deal bonus damage.'
+    - '&aBog Stalker &7— strong ranged damage with balanced defenses.'
+
+  BREEZEBORN:
+    display-name: '&#B8F4FFBreezeborn'
+    rarity: MYTHIC
+    material: PAPER
+    custom-model-data: 15174
+    weight: 35
+    damage-percent: 8
+    health-percent: -2
+    defense-percent: 4
+    archer-percent: 4
+    description:
+    - Breeze-born fighter — launches enemies with compressed wind.
+    passive-skills:
+    - '&bGust Strike &7— melee hits knock enemies back and lift them.'
+    - '&fWindstep &7— gains Speed after triggering a gust.'
+
+  CREAKINGBORN:
+    display-name: '&#B7A58BCreakingborn'
+    rarity: MYTHIC
+    material: PAPER
+    custom-model-data: 15175
+    weight: 30
+    damage-percent: 5
+    health-percent: 10
+    defense-percent: 10
+    description:
+    - Pale Garden construct — hard to break and unnerving to attack.
+    passive-skills:
+    - '&8Creaking Guard &7— reduces incoming damage and blinds the attacker.'
+    - '&7Resin Core &7— high HP and DEF from Pale Garden resin.'
+
+  PALEBLOOM:
+    display-name: '&#D9E7C8Palebloom'
+    rarity: EPIC
+    material: PAPER
+    custom-model-data: 15176
+    weight: 180
+    damage-percent: 3
+    health-percent: 5
+    defense-percent: 3
+    alchemy-percent: 10
+    description:
+    - Eyeblossom spirit — marks enemies and converts combat into recovery.
+    passive-skills:
+    - '&dEyeblossom Mark &7— melee hits weaken and reveal the target.'
+    - '&aBloom Recovery &7— marked hits restore a small amount of health.'

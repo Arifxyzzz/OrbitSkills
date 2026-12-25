@@ -531,6 +531,10 @@ public final class GrindListener implements Listener {
             case "DEMON" -> demonLightning(event, damager, target, projectile);
             case "ELF" -> { if (projectile) elfExplosiveArrow(event, damager, target); }
             case "ORC" -> orcBleed(event, damager, target, projectile);
+            case "SULFURKIN" -> sulfurkinEruption(event, damager, target, projectile);
+            case "BOGWITCH" -> bogwitchShot(event, damager, target, projectile);
+            case "BREEZEBORN" -> breezebornGust(event, damager, target, projectile);
+            case "PALEBLOOM" -> palebloomMark(event, damager, target, projectile);
             default -> {}
         }
     }
@@ -574,13 +578,70 @@ public final class GrindListener implements Listener {
         target.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, target.getLocation().add(0, 1.0, 0), 12, 0.3, 0.4, 0.3, 0.04);
     }
 
+    private void sulfurkinEruption(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {
+        if (projectile || !ready(damager.getUniqueId(), "sulfurkin_eruption", plugin.getConfig().getLong("race-effects.sulfurkin-erupt-cooldown-ms", 9000))) return;
+        event.setDamage(event.getDamage() + plugin.getConfig().getDouble("race-effects.sulfurkin-erupt-bonus-damage", 4.0));
+        double radius = plugin.getConfig().getDouble("race-effects.sulfurkin-erupt-radius", 3.5);
+        double splashDamage = plugin.getConfig().getDouble("race-effects.sulfurkin-erupt-splash-damage", 2.5);
+        int slowTicks = plugin.getConfig().getInt("race-effects.sulfurkin-erupt-slow-ticks", 45);
+        for (LivingEntity nearby : target.getLocation().getNearbyLivingEntities(radius)) {
+            if (nearby.equals(damager) || nearby.equals(target)) continue;
+            nearby.damage(splashDamage, damager);
+            nearby.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, slowTicks, 1, true, false));
+        }
+        target.getWorld().spawnParticle(Particle.SMOKE, target.getLocation().add(0, 0.8, 0), 32, 0.7, 0.5, 0.7, 0.03);
+        target.getWorld().spawnParticle(Particle.FLAME, target.getLocation().add(0, 0.8, 0), 18, 0.45, 0.45, 0.45, 0.03);
+        target.getWorld().playSound(target.getLocation(), Sound.BLOCK_LAVA_POP, 0.8f, 0.8f);
+    }
+
+    private void bogwitchShot(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {
+        if (!projectile || !ready(damager.getUniqueId(), "bogwitch_shot", plugin.getConfig().getLong("race-effects.bogwitch-shot-cooldown-ms", 6500))) return;
+        event.setDamage(event.getDamage() + plugin.getConfig().getDouble("race-effects.bogwitch-shot-bonus-damage", 3.0));
+        target.addPotionEffect(new PotionEffect(
+                PotionEffectType.POISON,
+                plugin.getConfig().getInt("race-effects.bogwitch-shot-poison-ticks", 70),
+                plugin.getConfig().getInt("race-effects.bogwitch-shot-poison-amplifier", 0), true, false));
+        target.getWorld().spawnParticle(Particle.SNEEZE, target.getLocation().add(0, 1.0, 0), 18, 0.45, 0.5, 0.45, 0.02);
+    }
+
+    private void breezebornGust(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {
+        if (projectile || !ready(damager.getUniqueId(), "breezeborn_gust", plugin.getConfig().getLong("race-effects.breezeborn-gust-cooldown-ms", 7000))) return;
+        event.setDamage(event.getDamage() + plugin.getConfig().getDouble("race-effects.breezeborn-gust-bonus-damage", 2.5));
+        Vector direction = target.getLocation().toVector().subtract(damager.getLocation().toVector());
+        if (direction.lengthSquared() > 0) direction.normalize();
+        direction.multiply(plugin.getConfig().getDouble("race-effects.breezeborn-gust-horizontal", 1.1));
+        direction.setY(plugin.getConfig().getDouble("race-effects.breezeborn-gust-vertical", 0.55));
+        target.setVelocity(direction);
+        damager.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, plugin.getConfig().getInt("race-effects.breezeborn-windstep-ticks", 60), 1, true, false));
+        target.getWorld().spawnParticle(Particle.GUST, target.getLocation().add(0, 1.0, 0), 1, 0, 0, 0, 0);
+    }
+
+    private void palebloomMark(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {
+        if (projectile || !ready(damager.getUniqueId(), "palebloom_mark", plugin.getConfig().getLong("race-effects.palebloom-mark-cooldown-ms", 6500))) return;
+        event.setDamage(event.getDamage() + plugin.getConfig().getDouble("race-effects.palebloom-mark-bonus-damage", 2.0));
+        int ticks = plugin.getConfig().getInt("race-effects.palebloom-mark-ticks", 55);
+        target.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, ticks, 0, true, false));
+        target.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, ticks, 0, true, false));
+        healPlayer(damager, event.getFinalDamage() * plugin.getConfig().getDouble("race-effects.palebloom-heal-percent", 4.0) / 100.0);
+        target.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, target.getLocation().add(0, 1.0, 0), 14, 0.45, 0.5, 0.45, 0.02);
+    }
+
     private void applyDefensiveRaceEffects(EntityDamageByEntityEvent event, Player victim, Player damager) {
         PlayerProfile profile = plugin.data().get(victim);
         String race = profile.race().replaceAll("[^A-Za-z0-9_]", "").toUpperCase(java.util.Locale.ROOT);
         switch (race) {
             case "TITAN" -> titanThorns(event, victim, damager);
+            case "CREAKINGBORN" -> creakingbornGuard(event, victim, damager);
             default -> {}
         }
+    }
+
+    private void creakingbornGuard(EntityDamageByEntityEvent event, Player victim, Player damager) {
+        if (damager == null || !ready(victim.getUniqueId(), "creakingborn_guard", plugin.getConfig().getLong("race-effects.creakingborn-guard-cooldown-ms", 7000))) return;
+        double reduction = plugin.getConfig().getDouble("race-effects.creakingborn-guard-reduction-percent", 28.0);
+        event.setDamage(event.getDamage() * (1.0 - Math.max(0.0, reduction) / 100.0));
+        damager.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, plugin.getConfig().getInt("race-effects.creakingborn-guard-blindness-ticks", 35), 0, true, false));
+        victim.getWorld().spawnParticle(Particle.BLOCK, victim.getLocation().add(0, 1.0, 0), 20, 0.45, 0.6, 0.45, 0.02, Material.STONE.createBlockData());
     }
 
     private void titanThorns(EntityDamageByEntityEvent event, Player victim, Player damager) {
@@ -613,6 +674,7 @@ public final class GrindListener implements Listener {
                 case "ASTRAL" -> astralMark(event, damager, target);
                 case "NECROMANCER" -> necromancerWither(event, damager, target);
                 case "GOLEM" -> golemQuake(event, damager, target, projectile);
+                case "SULFUR_ORDER" -> sulfurOrderPulse(event, damager, target, projectile);
                 default -> {
                 }
             }
@@ -689,6 +751,22 @@ public final class GrindListener implements Listener {
         if (!ready(damager.getUniqueId(), "stormcaller_bolt", plugin.getConfig().getLong("clan-effects.stormcaller-bolt-cooldown-ms", 7000))) return;
         target.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, target.getLocation().add(0, 1.0, 0), 22, 0.5, 0.6, 0.5, 0.04);
         event.setDamage(event.getDamage() + plugin.getConfig().getDouble("clan-effects.stormcaller-bolt-bonus-damage", 2.5));
+    }
+
+    private void sulfurOrderPulse(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {
+        if (projectile || !ready(damager.getUniqueId(), "sulfur_order_pulse", plugin.getConfig().getLong("clan-effects.sulfur-order-pulse-cooldown-ms", 12000))) return;
+        event.setDamage(event.getDamage() + plugin.getConfig().getDouble("clan-effects.sulfur-order-pulse-bonus-damage", 3.0));
+        double radius = plugin.getConfig().getDouble("clan-effects.sulfur-order-pulse-radius", 4.0);
+        double splashDamage = plugin.getConfig().getDouble("clan-effects.sulfur-order-pulse-splash-damage", 1.5);
+        int weakTicks = plugin.getConfig().getInt("clan-effects.sulfur-order-pulse-weakness-ticks", 55);
+        for (LivingEntity nearby : target.getLocation().getNearbyLivingEntities(radius)) {
+            if (nearby.equals(damager) || nearby.equals(target)) continue;
+            nearby.damage(splashDamage, damager);
+            nearby.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, weakTicks, 1, true, false));
+        }
+        target.getWorld().spawnParticle(Particle.CLOUD, target.getLocation().add(0, 0.8, 0), 26, 0.8, 0.45, 0.8, 0.02);
+        target.getWorld().spawnParticle(Particle.ENCHANT, target.getLocation().add(0, 0.8, 0), 20, 0.6, 0.45, 0.6, 0.02);
+        target.getWorld().playSound(target.getLocation(), Sound.BLOCK_WATER_AMBIENT, 0.7f, 0.7f);
     }
 
     private void blazeFuryNova(EntityDamageByEntityEvent event, Player damager, LivingEntity target, boolean projectile) {

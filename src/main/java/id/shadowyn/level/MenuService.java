@@ -159,7 +159,7 @@ public final class MenuService implements Listener {
         placeIfVisible(inv, "race-menu", "menus.stats.items.race-menu.slot", 31,
                 () -> configItem("race-menu", t("menu.stats.race.name", "&dRaces", vars), tl("menu.stats.race.lore", List.of("&7Race passives and traits."), vars)));
         placeIfVisible(inv, "guild-menu", "menus.stats.items.guild-menu.slot", 32,
-                () -> configItem("guild-menu", t("menu.stats.guild.name", "&aClans", vars), tl("menu.stats.guild.lore", List.of("&7Clan stat bonus."), vars)));
+                () -> configItem("guild-menu", t("menu.stats.guild.name", "&aGuilds", vars), tl("menu.stats.guild.lore", List.of("&7Guild stat bonus."), vars)));
         placeIfVisible(inv, "rank-menu", "menus.stats.items.rank.slot", 30,
                 () -> configItem("rank-menu", t("menu.stats.rank.name", "&bClasses", vars), tl("menu.stats.rank.lore", List.of("&7Class reroll."), vars)));
         placeIfVisible(inv, "leaderboard", "menus.stats.items.leaderboard.slot", 33,
@@ -214,7 +214,7 @@ public final class MenuService implements Listener {
         placeConfigItem(inv, "guide-point", "menus.guide.items.point.slot", 11, t("menu.guide.point.name", "&aSP", vars), pageLore("guide-point", vars));
         placeConfigItem(inv, "guide-fragment", "menus.guide.items.fragment.slot", 12, t("menu.guide.fragment.name", "&dFragment", vars), pageLore("guide-fragment", vars));
         placeConfigItem(inv, "guide-clan", "menus.guide.items.clan.slot", 14, t("menu.guide.clan.name", "&dRaces", vars), pageLore("guide-clan", vars));
-        placeConfigItem(inv, "guide-guild", "menus.guide.items.guild.slot", 15, t("menu.guide.guild.name", "&aClans", vars), pageLore("guide-guild", vars));
+        placeConfigItem(inv, "guide-guild", "menus.guide.items.guild.slot", 15, t("menu.guide.guild.name", "&aGuilds", vars), pageLore("guide-guild", vars));
         placeConfigItem(inv, "guide-rank", "menus.guide.items.rank.slot", 16, t("menu.guide.rank.name", "&bClasses", vars), pageLore("guide-rank", vars));
         placeConfigItem(inv, "guide-leaderboard", "menus.guide.items.leaderboard.slot", 22, t("menu.guide.leaderboard.name", "&eLeaderboard", vars), pageLore("guide-leaderboard", vars));
         placeConfigItem(inv, "guide-back", "menus.guide.items.back.slot", 31, t("menu.nav.back.name", "&dBack"), List.of(replace("&7Stats", vars)));
@@ -222,7 +222,11 @@ public final class MenuService implements Listener {
     }
 
     private List<String> pageLore(String key, Map<String, String> vars) {
-        return plugin.pageConfig().getStringList(ipath(key) + ".lore").stream()
+        List<String> configured = plugin.pageConfig().getStringList(ipath(key) + ".lore");
+        String languageKey = configured.size() == 1 && configured.get(0).startsWith("@lang:")
+            ? configured.get(0).substring("@lang:".length()) : null;
+        List<String> source = languageKey == null ? configured : plugin.langList(languageKey, configured);
+        return source.stream()
                 .map(line -> replace(line, vars))
                 .toList();
     }
@@ -409,12 +413,12 @@ public final class MenuService implements Listener {
         PlayerProfile profile = plugin.data().get(player);
         List<String> guilds = plugin.clans().guildKeys();
         Map<String, String> vars = commonVars(player, profile);
-        Inventory inv = Bukkit.createInventory(null, menuSize("guild", 36), Text.item(t(GUILD_TITLE, "Clans", vars)));
+        Inventory inv = Bukkit.createInventory(null, menuSize("guild", 36), Text.item(t(GUILD_TITLE, "Guilds", vars)));
         beginMenu("guild");
         fill(inv);
         int currentSlot = menuSlot("guild", "current-slot", 4);
         Map<String, String> currentVars = guildVars(profile.guildClan());
-        inv.setItem(currentSlot, guildItem(profile.guildClan(), "guild-current", t("menu.guild.current.name", "&aCurrent Clan: &f{clan}", currentVars), currentGuildLore(profile.guildClan())));
+        inv.setItem(currentSlot, guildItem(profile.guildClan(), "guild-current", t("menu.guild.current.name", "&aCurrent Guild: &f{clan}", currentVars), currentGuildLore(profile.guildClan())));
         int[] gSlots = menuSlots("guild", "entry-slots", new int[]{10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25});
         for (int i = 0; i < Math.min(guilds.size(), gSlots.length); i++) {
             String guild = guilds.get(i);
@@ -463,7 +467,7 @@ public final class MenuService implements Listener {
         String statsTitle = plainTitle(STATS_TITLE, "Stats");
         String statDetailTitle = plainTitle(STAT_DETAIL_TITLE, "Stat:");
         String clanTitle = plainTitle(CLAN_TITLE, "Races");
-        String guildTitle = plainTitle(GUILD_TITLE, "Clans");
+        String guildTitle = plainTitle(GUILD_TITLE, "Guilds");
         String guideTitle = plainTitle(GUIDE_TITLE, "Guide");
         String leaderboardTitle = plainTitle(LEADERBOARD_TITLE, "Top");
         String rankTitle = plainTitle(RANK_TITLE, "Classes");
@@ -767,7 +771,7 @@ public final class MenuService implements Listener {
 
     private String progressBar(int percent, int size) {
         int filled = (int) Math.round(Math.max(0, Math.min(100, percent)) / 100.0 * size);
-        return "&#6D7890[" + "&#B8F7D4" + "|".repeat(filled) + "&#3F4B5F" + "|".repeat(Math.max(0, size - filled)) + "&#6D7890] &#F7F3FF" + Math.max(0, Math.min(100, percent)) + "%";
+        return "&#B8F7D4" + "▛".repeat(filled) + "&#3F4B5F" + "▛".repeat(Math.max(0, size - filled)) + " &#F7F3FF" + Math.max(0, Math.min(100, percent)) + "%";
     }
 
     private int amountFromSlot(int slot) {
@@ -806,10 +810,10 @@ public final class MenuService implements Listener {
         int expPercent = needed == Long.MAX_VALUE ? 100 : (int) Math.max(0, Math.min(100, Math.floor(profile.exp() * 100.0 / Math.max(1, needed))));
         vars.put("needed_exp", needed == Long.MAX_VALUE ? "MAX" : String.valueOf(needed));
         vars.put("exp_percent", String.valueOf(expPercent));
-        vars.put("exp_bar", progressBar(expPercent, 24));
+        vars.put("exp_bar", progressBar(expPercent, 14));
         int progressPercent = plugin.levels().totalProgressPercent(profile);
         vars.put("progress_percent", String.valueOf(progressPercent));
-        vars.put("progress_bar", progressBar(progressPercent, 24));
+        vars.put("progress_bar", progressBar(progressPercent, 14));
         vars.put("total_exp", String.valueOf(plugin.levels().totalExp(profile)));
         vars.put("stats_point", String.valueOf(profile.statsPoint()));
         vars.put("used_point", String.valueOf(plugin.levels().usedStats(profile)));
@@ -830,10 +834,10 @@ public final class MenuService implements Listener {
         int expPercent = needed == Long.MAX_VALUE ? 100 : (int) Math.max(0, Math.min(100, Math.floor(profile.exp() * 100.0 / Math.max(1, needed))));
         vars.put("needed_exp", needed == Long.MAX_VALUE ? "MAX" : String.valueOf(needed));
         vars.put("exp_percent", String.valueOf(expPercent));
-        vars.put("exp_bar", progressBar(expPercent, 24));
+        vars.put("exp_bar", progressBar(expPercent, 14));
         int progressPercent = plugin.levels().totalProgressPercent(profile);
         vars.put("progress_percent", String.valueOf(progressPercent));
-        vars.put("progress_bar", progressBar(progressPercent, 24));
+        vars.put("progress_bar", progressBar(progressPercent, 14));
         vars.put("total_exp", String.valueOf(plugin.levels().totalExp(profile)));
         vars.put("stats_point", String.valueOf(profile.statsPoint()));
         vars.put("used_point", String.valueOf(plugin.levels().usedStats(profile)));
@@ -855,7 +859,7 @@ public final class MenuService implements Listener {
         int pointTarget = Math.max(1, plugin.getConfig().getInt("settings.max-total-stat-points", 5000) / Math.max(1, StatType.values().length));
         int statPercent = (int) Math.max(0, Math.min(100, Math.round(profile.stat(type) * 100.0 / pointTarget)));
         vars.put("stat_percent", String.valueOf(statPercent));
-        vars.put("stat_bar", progressBar(statPercent, 24));
+        vars.put("stat_bar", progressBar(statPercent, 14));
         vars.put("rank", profile.rank(type).name());
         vars.put("rank_colored", plugin.levels().rankDisplay(profile.rank(type)));
         vars.put("rank_rarity", plugin.clans().rarityDisplay(plugin.levels().rankRarity(profile.rank(type))));
@@ -875,7 +879,7 @@ public final class MenuService implements Listener {
         vars.put("total_exp", String.valueOf(plugin.levels().totalExp(profile)));
         int progressPercent = plugin.levels().totalProgressPercent(profile);
         vars.put("progress_percent", String.valueOf(progressPercent));
-        vars.put("progress_bar", progressBar(progressPercent, 24));
+        vars.put("progress_bar", progressBar(progressPercent, 14));
         vars.put("clan", plugin.clans().guildDisplayName(profile.guildClan()));
         vars.put("race", plugin.clans().displayName(profile.race()));
         combatVars(vars, profile);
@@ -1012,6 +1016,8 @@ public final class MenuService implements Listener {
         return String.format(java.util.Locale.US, "%.2f", chance);
     }
     private String t(String key, String fallback) {
+        String localized = plugin.lang(key, null);
+        if (localized != null) return replace(localized, Map.of());
         String itemKey = itemTextKey(key);
         if (itemKey != null) {
             String namePath = ipath(itemKey) + ".name";
@@ -1023,6 +1029,8 @@ public final class MenuService implements Listener {
     }
 
     private String t(String key, String fallback, Map<String, String> vars) {
+        String localized = plugin.lang(key, null);
+        if (localized != null) return replace(localized, vars);
         String itemKey = itemTextKey(key);
         if (itemKey != null) {
             String namePath = ipath(itemKey) + ".name";
@@ -1047,6 +1055,9 @@ public final class MenuService implements Listener {
                     : plugin.pageConfig().isList(key) ? plugin.pageConfig().getStringList(key) : plugin.langList(key, fallback);
         } else {
             raw = plugin.pageConfig().isList(key) ? plugin.pageConfig().getStringList(key) : plugin.langList(key, fallback);
+        }
+        if (raw.size() == 1 && raw.get(0).startsWith("@lang:")) {
+            raw = plugin.langList(raw.get(0).substring("@lang:".length()), fallback);
         }
         List<String> lines = new ArrayList<>();
         for (String line : raw) lines.add(replace(line, vars));

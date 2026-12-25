@@ -1,5 +1,5 @@
 ﻿# Clan settings. Clans only give stats, no passive skills.
-# Use /os set clan <player> <clan> to assign one.
+# Use /os set guild <player> <guild> to assign one. The legacy /os set clan alias remains supported.
 # weight = higher number means easier to get.
 # stats.damage-percent = all damage.
 # stats.assassin-percent = melee damage.
@@ -127,4 +127,22 @@ clans:
       damage-percent: 2
       archer-percent: 3
       alchemy-percent: 3
+
+  SULFUR_ORDER:
+    display-name: "&#FFB84DSulfur Order"
+    rarity: MYTHIC
+    weight: 55
+    description:
+      - "&#FFB84DAn alchemical guild forged around sulfur and endurance."
+      - "&#8FA0B7Its members trade raw power for resilient battle preparation."
+    passive-skills:
+      - "&#FFB84D+3% &#8FA0B7All damage"
+      - "&#B8F7D4+3% &#8FA0B7Maximum health"
+      - "&#A7E8FF+2% &#8FA0B7Defense"
+      - "&#FFD166+2% &#8FA0B7Potion healing"
+    stats:
+      damage-percent: 3
+      health-percent: 3
+      defense-percent: 2
+      alchemy-percent: 2
 

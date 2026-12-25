@@ -20,13 +20,13 @@
       lore:
         - "{line}"
         - "&#C7B8FF◆ &#8FA0B7EXP &#F7F3FF{exp}&#6D7890/&#F7F3FF{needed_exp} &#A7E8FF{exp_percent}%"
-        - "{progress_bar}"
         - "{line}"
-        - "&#C7B8FF◆ &#8FA0B7Race &#F7F3FF{race} &#6D7890| &#8FA0B7Clan &#F7F3FF{clan}"
+        - "&#C7B8FF◆ &#8FA0B7Race &#F7F3FF{race} &#6D7890| &#8FA0B7Guild &#F7F3FF{clan}"
         - "&#B8F7D4◆ &#8FA0B7SP &#F7F3FF{stats_point} &#6D7890| &#8FA0B7Used &#F7F3FF{used_point}"
         - "&#FFB6C8◆ &#8FA0B7Fighting &#F7F3FF+{melee_damage} &#6D7890| &#FFE7A3Archery &#F7F3FF+{projectile_damage}"
         - "&#A7E8FF◆ &#8FA0B7HP &#F7F3FF{max_health} &#6D7890| &#C7B8FFDEF &#F7F3FF{defense}"
         - "{line}"
+        - "{progress_bar}"
     stat-entry:
       material: BOOK
       custom-model-data: 0
@@ -72,10 +72,10 @@
       priority: 1
       module: clan
       open-command: "open:guild"
-      name: "&#B8F7D4Clans"
+      name: "&#B8F7D4Guilds"
       lore:
-        - "&#B8F7D4✦ &#8FA0B7Clan stat bonus"
-        - "&#6D7890› &#F7F3FFReroll clan"
+        - "&#B8F7D4✦ &#8FA0B7Guild stat bonus"
+        - "&#6D7890› &#F7F3FFReroll guild"
     leaderboard:
       material: PLAYER_HEAD
       slot: 34

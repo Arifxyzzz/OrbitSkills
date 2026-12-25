@@ -2,11 +2,11 @@
 
 # OrbitSkills
 
-**RPG progression for Paper servers — levels, stat points, races, clans, and class ranks.**
+**RPG progression for Paper servers — levels, stat points, races, guilds, and class ranks.**
 
 Players don't just grind EXP. They build a character.
 
-[![Version](https://img.shields.io/badge/version-1.2.2-1E6F9F?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-1E6F9F?style=flat-square)](CHANGELOG.md)
 [![Minecraft](https://img.shields.io/badge/minecraft-1.21.x-237A4B?style=flat-square)](https://papermc.io/)
 [![Java](https://img.shields.io/badge/java-21-A66A00?style=flat-square)](https://adoptium.net/)
 [![Platform](https://img.shields.io/badge/platform-Paper-5B3F99?style=flat-square)](https://papermc.io/)
@@ -43,9 +43,9 @@ OrbitSkills is an RPG progression plugin for Minecraft servers. Leveling is only
 | **Level** | Main progression. Grants SP and unlocks level rewards. |
 | **Stat Points** | Spend on damage, defense, HP, and healing. |
 | **Race** | Character origin. Gives stats plus passive effects. |
-| **Clan** | Bloodline or guild. Stat bonuses and clan-only skills. |
+| **Guild** | Bloodline or guild. Stat bonuses and guild-only skills. |
 | **Class Rank** | Quality multiplier per stat, from F to SSS. |
-| **Fragments** | Currency for rerolling Race, Clan, and Class Rank. |
+| **Fragments** | Currency for rerolling Race, Guild, and Class Rank. |
 
 ---
 
@@ -53,13 +53,14 @@ OrbitSkills is an RPG progression plugin for Minecraft servers. Leveling is only
 
 - **Leveling** from a wide set of activities — mob kills, mining, farming, woodcutting, digging, fishing, combat, archery, alchemy, enchanting, smelting, breeding, taming, shearing, beekeeping, advancements, and raids.
 - **6 stats** — Archery, Fighting, Power, Defense, Health, Alchemy — each with its own scaling curve and soft cap.
-- **14 races** with weighted rarity, roll chance, passives, and reroll fragments.
-- **14 clans** with stat bonuses and clan-exclusive skills.
+- **19 races** with weighted rarity, roll chance, passives, and reroll fragments.
+- **15 guilds** with stat bonuses and guild-exclusive skills.
+- **Cross-version grinding** through configurable runtime names, so newer content is optional and unknown identifiers are ignored on older servers.
 - **Class Rank F → SSS** as a per-stat multiplier, so two players with the same SP can still build differently.
 - **Auto-reroll** until a target rarity is hit, with **Mythic pity** so bad luck can't run forever.
 - **Scaled HP** — RPG values like 4000+ HP display on a locked heart bar instead of a wall of hearts.
 - **Actionbar** HP and EXP progress with a notice window so one-off messages aren't wiped.
-- **GUI menus** for levels, stats, races, classes, clan, guide, and leaderboard — fully slot-configurable.
+- **GUI menus** for levels, stats, races, classes, guild, guide, and leaderboard — fully slot-configurable.
 - **PlaceholderAPI** support for scoreboards, tab lists, and third-party menus.
 - **Additive YAML updates** — new keys merge in on update, your edits are never overwritten.
 
@@ -67,7 +68,7 @@ OrbitSkills is an RPG progression plugin for Minecraft servers. Leveling is only
 
 ## Installation
 
-1. Drop `OrbitSkills-1.2.2.jar` into your server's `plugins/` folder.
+1. Drop `OrbitSkills-1.3.0.jar` into your server's `plugins/` folder.
 2. Restart the server (not `/reload`).
 3. Edit the generated files in `plugins/OrbitSkills/`.
 4. Apply changes with `/os reload`.
@@ -81,7 +82,7 @@ OrbitSkills is an RPG progression plugin for Minecraft servers. Leveling is only
 | **API** | 1.21 |
 
 > [!WARNING]
-> CraftBukkit and older server versions are not supported. Spigot forks work, but see [Integrations](#integrations) for the heart-bar note.
+> CraftBukkit and older server versions are not supported. The plugin remains compiled against Paper 1.21.1; newer grinding identifiers are optional and only activate when the running server exposes them. Spigot forks work, but see [Integrations](#integrations) for the heart-bar note.
 
 ### Optional dependencies
 
@@ -118,7 +119,7 @@ An even endgame split is roughly **1,667 SP per stat** — about 100% base stat 
 
 `COMMON` → `UNCOMMON` → `RARE` → `EPIC` → `MYTHIC`
 
-Used by both races and clans, with configurable roll weights per entry.
+Used by both races and guilds, with configurable roll weights per entry.
 
 ### Class ranks
 
@@ -130,11 +131,11 @@ Each stat carries its own rank, rerolled independently with Stats Class Fragment
 
 ### Races
 
-`HUMAN` · `SLIME` · `GUARDIAN` · `DWARF` · `MERMAID` · `ORC` · `ELF` · `TITAN` · `GOLEM` · `KITSUNE` · `FROSTBORNE` · `VAMPIRE` · `DRAGONKIN` · `DEMON`
+`HUMAN` · `SLIME` · `GUARDIAN` · `DWARF` · `MERMAID` · `ORC` · `ELF` · `TITAN` · `GOLEM` · `KITSUNE` · `FROSTBORNE` · `VAMPIRE` · `DRAGONKIN` · `DEMON` · `SULFURKIN` · `BOGWITCH` · `BREEZEBORN` · `CREAKINGBORN` · `PALEBLOOM`
 
-### Clans
+### Guilds
 
-`ASSASSIN` · `CELESTIAL` · `SHADOW` · `PHOENIX` · `PLAGUE` · `AETHER` · `ONI` · `STORMCALLER` · `RAIKAGE` · `BLAZEFURY` · `WARDENBORN` · `VOIDWALKER` · `NECROMANCER` · `ASTRAL`
+`ASSASSIN` · `CELESTIAL` · `SHADOW` · `PHOENIX` · `PLAGUE` · `AETHER` · `ONI` · `STORMCALLER` · `RAIKAGE` · `BLAZEFURY` · `WARDENBORN` · `VOIDWALKER` · `NECROMANCER` · `ASTRAL` · `SULFUR_ORDER`
 
 ### Fragments
 
@@ -142,7 +143,7 @@ Each stat carries its own rank, rerolled independently with Stats Class Fragment
 | :-- | :-- | :-- |
 | Stats Class | `NETHER_STAR` | 1 per reroll |
 | Race | `AMETHYST_SHARD` | 3 per reroll |
-| Clan | `ECHO_SHARD` | 3 per reroll |
+| Guild | `ECHO_SHARD` | 3 per reroll |
 
 Fragments drop from mobs (configurable in `source/Fragments.yml`) or are handed out via commands and level rewards.
 
@@ -157,7 +158,8 @@ Fragments drop from mobs (configurable in `source/Fragments.yml`) or are handed 
 | `/skills`, `/stats` | Open the stats menu |
 | `/level` | Open level rewards |
 | `/race` | Show or reroll your race |
-| `/clan` | Show your clan |
+| `/guild` | Show your guild |
+| `/clan` | Legacy alias for `/guild` |
 | `/profile [player]` | Show a player's chat profile |
 | `/os guide` | Open the player guide |
 | `/os leaderboard` | Open the leaderboard |
@@ -177,7 +179,7 @@ Fragments drop from mobs (configurable in `source/Fragments.yml`) or are handed 
 /os give exp <player|*> <amount>
 /os give fragment race <player|*> <amount>
 /os give fragment class <player|*> <amount>
-/os give fragment clan <player|*> <amount>
+/os give fragment guild <player|*> <amount>
 ```
 
 </details>
@@ -188,7 +190,7 @@ Fragments drop from mobs (configurable in `source/Fragments.yml`) or are handed 
 ```bash
 /os set level <player> <value>
 /os set race <player> <race>
-/os set clan <player> <clan>
+/os set guild <player> <guild>
 /os set class <player> <stat> <F-SSS>
 ```
 
@@ -198,8 +200,8 @@ Fragments drop from mobs (configurable in `source/Fragments.yml`) or are handed 
 <summary><b>Modules & maintenance</b></summary>
 
 ```bash
-/os disable <stats|class|race|clan|all>   # e.g. during PvP events
-/os enable  <stats|class|race|clan|all>
+/os disable <stats|class|race|guild|all>  # e.g. during PvP events
+/os enable  <stats|class|race|guild|all>
 /os scanall [fix]                         # check or repair player SP totals
 /os placeholder                           # list every placeholder
 /os reload
@@ -244,7 +246,7 @@ plugins/OrbitSkills/
 └── source/
     ├── Grinding.yml        # EXP per activity
     ├── Races.yml           # race entries and passives
-    ├── Clans.yml           # clan stat bonuses
+    ├── Clans.yml           # guild stat bonuses (legacy filename)
     └── Fragments.yml       # fragment items and mob drops
 ```
 
@@ -262,7 +264,7 @@ plugins/OrbitSkills/
 | `settings.health-display-keep-ratio` | `true` | Keep the bar still when max health changes |
 | `settings.actionbar-notice-ms` | `2500` | How long a one-off notice holds the actionbar |
 | `settings.save-interval-seconds` | `180` | Player data autosave interval |
-| `modules.stats/class/race/clan` | `true` | Master toggles per system |
+| `modules.stats/class/race/clan` | `true` | Master toggles per system; `guild` is accepted as a command alias |
 
 > [!NOTE]
 > Updates are **additive**. Missing keys are merged in automatically, and customized values are preserved. Old defaults are migrated to the new balance where it's safe to do so.
@@ -319,8 +321,8 @@ Requires PlaceholderAPI. Run `/os placeholder` in-game for the complete list.
 | :-- | :-- |
 | `%orbitskills_race%` | Race display name |
 | `%orbitskills_race_key%` | Race internal key |
-| `%orbitskills_clan%` | Clan display name |
-| `%orbitskills_clan_key%` | Clan internal key |
+| `%orbitskills_clan%` | Guild display name (legacy placeholder) |
+| `%orbitskills_clan_key%` | Guild internal key (legacy placeholder) |
 
 </details>
 
@@ -395,7 +397,7 @@ cd OrbitSkills
 mvn clean package
 ```
 
-The shaded jar lands at `target/OrbitSkills-1.2.2.jar`. Requires JDK 21.
+The shaded jar lands at `target/OrbitSkills-1.3.0.jar`. Requires JDK 21.
 
 ---
 
@@ -403,12 +405,12 @@ The shaded jar lands at `target/OrbitSkills-1.2.2.jar`. Requires JDK 21.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
-**Latest — v1.2.2 · Heart Display Compatibility**
-- Fixed phantom hit effects when equipping armor, healing, eating, or changing stats
-- Alchemy healing now scales off max health, so it stays meaningful at high HP
-- Clan skills now fire correctly — 11 clan-only skills were previously unreachable
-- Added MythicMobs and MMOItems support
-- Added `health-display-*` and `actionbar-notice-ms` settings
+**Latest — v1.3.0 · Cross-Version Grinding, Races & Guilds**
+- Expanded grinding sources with optional newer sulfur-related identifiers
+- Added `BOGWITCH`, `BREEZEBORN`, `CREAKINGBORN`, and `PALEBLOOM` with distinct configured skills
+- Added `/guild` while retaining `/clan` as a compatibility alias
+- Updated Maven, Gradle, and plugin metadata to version `1.3.0`
+- Kept the Paper 1.21.1/Java 21 compile target for broad compatibility
 
 ---
 

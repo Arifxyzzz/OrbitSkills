@@ -57,6 +57,10 @@ exp-sources:
       GUARDIAN: 7
       ELDER_GUARDIAN: 25
       WARDEN: 60
+      # Pale Garden mob introduced after 1.21.1. Older servers ignore this key.
+      CREAKING: 14
+      # 26.2+ Sulfur Caves mob. Older servers ignore this key.
+      SULFUR_CUBE: 12
       # Nether and End.
       BLAZE: 6
       GHAST: 10
@@ -118,6 +122,49 @@ exp-sources:
     ANCIENT_DEBRIS: 30
     AMETHYST_CLUSTER: 6
     BUDDING_AMETHYST: 0
+    # Pale Garden blocks introduced after 1.21.1. Older servers ignore these keys.
+    PALE_OAK: 4
+    PALE_MOSS_BLOCK: 4
+    PALE_MOSS_CARPET: 2
+    PALE_HANGING_MOSS: 3
+    RESIN_CLUMP: 4
+    RESIN_BLOCK: 6
+    RESIN_BRICKS: 7
+    RESIN_BRICK_SLAB: 4
+    RESIN_BRICK_STAIRS: 6
+    RESIN_BRICK_WALL: 6
+    CHISELED_RESIN_BRICKS: 7
+    OPEN_EYEBLOSSOM: 5
+    CLOSED_EYEBLOSSOM: 5
+    # 26.2+ Sulfur Caves blocks. Older servers ignore these keys.
+    CINNABAR: 5
+    CINNABAR_SLAB: 3
+    CINNABAR_STAIRS: 4
+    CINNABAR_WALL: 4
+    POLISHED_CINNABAR: 6
+    POLISHED_CINNABAR_SLAB: 3
+    POLISHED_CINNABAR_STAIRS: 5
+    POLISHED_CINNABAR_WALL: 5
+    CINNABAR_BRICKS: 7
+    CINNABAR_BRICK_SLAB: 4
+    CINNABAR_BRICK_STAIRS: 6
+    CINNABAR_BRICK_WALL: 6
+    CHISELED_CINNABAR: 7
+    SULFUR: 5
+    SULFUR_SLAB: 3
+    SULFUR_STAIRS: 4
+    SULFUR_WALL: 4
+    POLISHED_SULFUR: 6
+    POLISHED_SULFUR_SLAB: 3
+    POLISHED_SULFUR_STAIRS: 5
+    POLISHED_SULFUR_WALL: 5
+    SULFUR_BRICKS: 7
+    SULFUR_BRICK_SLAB: 4
+    SULFUR_BRICK_STAIRS: 6
+    SULFUR_BRICK_WALL: 6
+    CHISELED_SULFUR: 7
+    POTENT_SULFUR: 9
+    SULFUR_SPIKE: 4
   farming:
     # Normal crops only give EXP when fully grown.
     WHEAT: 3
@@ -152,6 +199,11 @@ exp-sources:
     SEA_PICKLE: 2
   # Woodcutting EXP from breaking logs, stems, woods, and hyphae.
   woodcutting:
+    # Pale Garden wood introduced after 1.21.1. Older servers ignore these keys.
+    PALE_OAK_LOG: 4
+    STRIPPED_PALE_OAK_LOG: 4
+    PALE_OAK_WOOD: 4
+    STRIPPED_PALE_OAK_WOOD: 4
     OAK_LOG: 3
     STRIPPED_OAK_LOG: 3
     SPRUCE_LOG: 3

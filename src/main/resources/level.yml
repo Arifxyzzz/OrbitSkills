@@ -19,7 +19,7 @@ settings:
   default-reward-lore:
     - "&#B8F7D4✦ SP &#F7F3FF{stats_points}"
     - "&#C7B8FF✦ Races &#F7F3FF{race_fragments} &#6D7890| &#A7E8FFClass &#F7F3FF{class_fragments}"
-    - "&#FFD6A5✦ Clans &#F7F3FF{clan_fragments}"
+    - "&#FFD6A5✦ Guilds &#F7F3FF{clan_fragments}"
     - "&#FFE7A3✦ Items &#F7F3FF{items}"
 
 level-up-effects:
@@ -52,7 +52,7 @@ every-level:
     scale-with-level: true
     max-at-level: 100
     # Fragment names must be listed in Fragments.yml.
-    types: [Races, Stats_Class, Clans]
+    types: [Races, Stats_Class, Guilds]
   items: []
 
 milestone-rewards:

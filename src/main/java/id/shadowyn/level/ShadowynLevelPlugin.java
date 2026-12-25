@@ -28,7 +28,7 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
             "menu/Main.yml",
             "menu/Level.yml",
             "menu/Leaderboard.yml",
-            "menu/Clan.yml",
+            "menu/Guild.yml",
             "menu/Races.yml",
             "menu/Guide.yml",
             "menu/Stats.yml",
@@ -83,6 +83,7 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         ensureResource("lang/LangRU.yml");
         ensureResource("lang/LangFR.yml");
         ensureResource("lang/LangDE.yml");
+        migrateLegacyGuildMenu();
         for (String menuResource : MENU_RESOURCES) ensureResource(menuResource);
         ensureResource("source/Grinding.yml");
         ensureResource("source/Fragments.yml");
@@ -109,6 +110,7 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         loadLangConfig();
         loadPageConfig();
         loadSourceConfigs();
+        migrateLegacyGuildConfig();
         data = new PlayerDataStore(this);
         levels = new LevelService(this);
         clans = new ClanService(this);
@@ -149,7 +151,7 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
             }
             return true;
         });
-        getCommand("clan").setExecutor((sender, cmd, label, args) -> {
+        getCommand("guild").setExecutor((sender, cmd, label, args) -> {
             if (sender instanceof Player player) {
                 if (args.length > 0 && args[0].equalsIgnoreCase("reroll")) {
                     clans.rerollGuild(player);
@@ -415,8 +417,23 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         String language = getConfig().getString("settings.language", "EN").replaceAll("[^A-Za-z0-9_-]", "").toUpperCase(Locale.ROOT);
         File folderFile = new File(getDataFolder(), "lang/Lang" + language + ".yml");
         File fallbackFile = new File(getDataFolder(), "lang/LangEN.yml");
-        langConfig = YamlConfiguration.loadConfiguration(folderFile.exists() ? folderFile : fallbackFile);
+        langConfig = YamlConfiguration.loadConfiguration(fallbackFile);
+        if (folderFile.exists() && !folderFile.equals(fallbackFile)) {
+            mergeInto(langConfig, YamlConfiguration.loadConfiguration(folderFile), "");
+        }
         prefix = Text.s(lang("messages.prefix", getConfig().getString("messages.prefix", "")));
+    }
+
+    private void migrateLegacyGuildMenu() {
+        File legacy = new File(getDataFolder(), "menu/Clan.yml");
+        File current = new File(getDataFolder(), "menu/Guild.yml");
+        if (!legacy.exists() || current.exists()) return;
+        try {
+            java.nio.file.Files.copy(legacy.toPath(), current.toPath());
+            getLogger().info("Migrated menu/Clan.yml to menu/Guild.yml");
+        } catch (java.io.IOException e) {
+            getLogger().warning("Failed to migrate menu/Clan.yml: " + e.getMessage());
+        }
     }
 
     public void loadPageConfig() {
@@ -473,7 +490,7 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         }
     }
 
-    private void mergeInto(YamlConfiguration target, YamlConfiguration source, String path) {
+    private void mergeInto(FileConfiguration target, YamlConfiguration source, String path) {
         org.bukkit.configuration.ConfigurationSection section = path.isEmpty() ? source : source.getConfigurationSection(path);
         if (section == null) return;
         for (String key : section.getKeys(false)) {
@@ -491,6 +508,39 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         fragmentConfig = loadSplitConfig("source/Fragments.yml");
         raceConfig = loadSplitConfig("source/Races.yml");
         clanConfig = loadSplitConfig("source/Clans.yml");
+    }
+
+    private void migrateLegacyGuildConfig() {
+        boolean configChanged = false;
+        if (getConfig().isConfigurationSection("auto-get.Clans")) {
+            copyConfigurationSection(getConfig(), "auto-get.Clans", "auto-get.Guilds");
+            getConfig().set("auto-get.Clans", null);
+            configChanged = true;
+        }
+        if (configChanged) saveConfig();
+
+        if (fragmentConfig != null && fragmentConfig.isConfigurationSection("fragments.Clans")) {
+            copyConfigurationSection(fragmentConfig, "fragments.Clans", "fragments.Guilds");
+            fragmentConfig.set("fragments.Clans", null);
+            saveSplitConfig("source/Fragments.yml", fragmentConfig);
+        }
+    }
+
+    private void copyConfigurationSection(org.bukkit.configuration.ConfigurationSection target, String sourcePath, String destinationPath) {
+        org.bukkit.configuration.ConfigurationSection source = target.getConfigurationSection(sourcePath);
+        if (source == null) return;
+        for (String key : source.getKeys(false)) {
+            String path = destinationPath + "." + key;
+            target.set(path, source.get(key));
+        }
+    }
+
+    private void saveSplitConfig(String path, FileConfiguration configuration) {
+        try {
+            configuration.save(new File(getDataFolder(), path));
+        } catch (java.io.IOException e) {
+            getLogger().warning("Failed to migrate " + path + ": " + e.getMessage());
+        }
     }
 
     private FileConfiguration loadSplitConfig(String path) {
@@ -680,9 +730,10 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
      */
     public boolean packetHeartBarActive() {
         var manager = hooks;
+        // Checked by name, not by class literal: naming PacketEventsHook.class here would
+        // load a class whose imports only exist when the packetevents plugin is installed.
         return manager != null
-                && (manager.isRegistered(id.shadowyn.level.hooks.PacketEventsHook.class)
-                        || manager.isRegistered(id.shadowyn.level.hooks.ProtocolLibHook.class));
+                && (manager.isRegistered("packetevents") || manager.isRegistered("ProtocolLib"));
     }
 
     public double healthDisplayHearts() {

@@ -47,17 +47,18 @@ public final class PlayerDataStore {
             String savedRace = sec.getString("race", null);
             if (savedRace == null) {
                 profile.race(sec.getString("clan", "HUMAN"));
-                profile.guildClan(sec.getString("guild-clan", "NONE"));
+                profile.guildClan(sec.getString("guild", sec.getString("guild-clan", "NONE")));
             } else {
                 profile.race(savedRace);
-                profile.guildClan(sec.getString("clan", sec.getString("guild-clan", "NONE")));
+                profile.guildClan(sec.getString("guild", sec.getString("guild-clan", sec.getString("clan", "NONE"))));
             }
-            profile.clanRerollsSinceMythic(sec.getInt("clan-rerolls-since-mythic", 0));
+            profile.clanRerollsSinceMythic(sec.getInt("guild-rerolls-since-mythic", sec.getInt("clan-rerolls-since-mythic", 0)));
             ConfigurationSection autoGet = sec.getConfigurationSection("auto-get");
             if (autoGet != null) {
                 loadAutoGet(autoGet.getConfigurationSection("races"), profile.raceAutoGet());
                 loadAutoGet(autoGet.getConfigurationSection("stats-class"), profile.classAutoGet());
-                loadAutoGet(autoGet.getConfigurationSection("clans"), profile.clanAutoGet());
+                ConfigurationSection guildAutoGet = autoGet.getConfigurationSection("guilds");
+                loadAutoGet(guildAutoGet == null ? autoGet.getConfigurationSection("clans") : guildAutoGet, profile.clanAutoGet());
             } else {
                 profile.raceAutoGet(Rarity.MYTHIC, profile.clanRerollsSinceMythic());
             }
@@ -161,11 +162,15 @@ public final class PlayerDataStore {
             yaml.set(path + ".level-reward-points", profile.levelRewardPoints());
             yaml.set(path + ".skill-actionbar", profile.skillActionbar());
             yaml.set(path + ".race", profile.race());
-            yaml.set(path + ".clan", profile.guildClan());
-            yaml.set(path + ".clan-rerolls-since-mythic", profile.clanRerollsSinceMythic());
+            yaml.set(path + ".guild", profile.guildClan());
+            yaml.set(path + ".guild-rerolls-since-mythic", profile.clanRerollsSinceMythic());
+            yaml.set(path + ".clan", null);
+            yaml.set(path + ".guild-clan", null);
+            yaml.set(path + ".clan-rerolls-since-mythic", null);
             saveAutoGet(path + ".auto-get.races", profile.raceAutoGet());
             saveAutoGet(path + ".auto-get.stats-class", profile.classAutoGet());
-            saveAutoGet(path + ".auto-get.clans", profile.clanAutoGet());
+            saveAutoGet(path + ".auto-get.guilds", profile.clanAutoGet());
+            yaml.set(path + ".auto-get.clans", null);
             for (Map.Entry<StatType, Integer> entry : profile.stats().entrySet()) {
                 yaml.set(path + ".stats." + entry.getKey().name(), entry.getValue());
             }

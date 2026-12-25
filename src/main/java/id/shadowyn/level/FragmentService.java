@@ -14,7 +14,10 @@ import org.bukkit.persistence.PersistentDataType;
 public final class FragmentService {
     public static final String RACES = "Races";
     public static final String STATS_CLASS = "Stats_Class";
-    public static final String CLANS = "Clans";
+    public static final String GUILDS = "Guilds";
+    /** Legacy source/config and item identifier retained for old servers and inventories. */
+    public static final String CLANS = GUILDS;
+    private static final String LEGACY_CLANS = "Clans";
 
     private final ShadowynLevelPlugin plugin;
     private final NamespacedKey fragmentKey;
@@ -33,7 +36,11 @@ public final class FragmentService {
     }
 
     public ItemStack createClan(int amount) {
-        return createRaces(amount);
+        return createGuilds(amount);
+    }
+
+    public ItemStack createGuild(int amount) {
+        return createGuilds(amount);
     }
 
     public ItemStack createRank(int amount) {
@@ -46,6 +53,10 @@ public final class FragmentService {
 
     public ItemStack createStatsClass(int amount) {
         return create(STATS_CLASS, amount);
+    }
+
+    public ItemStack createGuilds(int amount) {
+        return create(GUILDS, amount);
     }
 
     public ItemStack create(String id, int amount) {
@@ -72,7 +83,12 @@ public final class FragmentService {
     }
 
     public boolean isClanFragment(ItemStack item) {
-        return isRaces(item);
+        return isGuildFragment(item);
+    }
+
+    public boolean isGuildFragment(ItemStack item) {
+        String id = fragmentId(item);
+        return same(id, GUILDS) || same(id, LEGACY_CLANS);
     }
 
     public boolean isRankFragment(ItemStack item) {
@@ -92,6 +108,7 @@ public final class FragmentService {
     public boolean isFragment(ItemStack item, String id) {
         String resolved = resolveId(id);
         if (same(resolved, RACES)) return isRaces(item);
+        if (same(resolved, GUILDS)) return isGuildFragment(item);
         if (same(resolved, STATS_CLASS)) return isStatsClass(item);
         return same(fragmentId(item), resolved);
     }
@@ -101,7 +118,11 @@ public final class FragmentService {
     }
 
     public boolean takeClan(Player player, int amount) {
-        return takeRaces(player, amount);
+        return takeGuilds(player, amount);
+    }
+
+    public boolean takeGuild(Player player, int amount) {
+        return takeGuilds(player, amount);
     }
 
     public boolean takeRank(Player player, int amount) {
@@ -114,6 +135,10 @@ public final class FragmentService {
 
     public boolean takeStatsClass(Player player, int amount) {
         return take(player, STATS_CLASS, amount);
+    }
+
+    public boolean takeGuilds(Player player, int amount) {
+        return take(player, GUILDS, amount);
     }
 
     public boolean take(Player player, String id, int amount) {
@@ -138,7 +163,11 @@ public final class FragmentService {
     }
 
     public int countClan(Player player) {
-        return countRaces(player);
+        return countGuilds(player);
+    }
+
+    public int countGuild(Player player) {
+        return countGuilds(player);
     }
 
     public int countRank(Player player) {
@@ -151,6 +180,10 @@ public final class FragmentService {
 
     public int countStatsClass(Player player) {
         return count(player, STATS_CLASS);
+    }
+
+    public int countGuilds(Player player) {
+        return count(player, GUILDS);
     }
 
     public int count(Player player, String id) {
@@ -168,7 +201,7 @@ public final class FragmentService {
 
     public List<String> ids() {
         ConfigurationSection section = plugin.fragmentConfig().getConfigurationSection("fragments");
-        if (section == null) return List.of(RACES, STATS_CLASS, CLANS);
+        if (section == null) return List.of(RACES, STATS_CLASS, GUILDS);
         return new ArrayList<>(section.getKeys(false));
     }
 
@@ -181,9 +214,16 @@ public final class FragmentService {
         return switch (normalized) {
             case "race", "races", "reroll", "racefragment" -> RACES;
             case "class", "classes", "statsclass", "rank", "rankfragment", "classfragment" -> STATS_CLASS;
-            case "clan", "clans", "guild" -> CLANS;
+            case "clan", "clans", "guild", "guilds", "guildfragment" -> resolveGuildId();
             default -> raw;
         };
+    }
+
+    private String resolveGuildId() {
+        for (String id : ids()) {
+            if (same(id, GUILDS)) return id;
+        }
+        return LEGACY_CLANS;
     }
 
     private ConfigurationSection section(String id) {

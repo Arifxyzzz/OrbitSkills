@@ -3,7 +3,6 @@ id\shadowyn\level\ClanService$2.class
 id\shadowyn\level\hooks\ProtocolLibHook.class
 id\shadowyn\level\LevelService$PointScanResult.class
 id\shadowyn\level\hooks\PacketEventsHook.class
-id\shadowyn\level\hooks\HookManager$HookFactory.class
 id\shadowyn\level\hooks\ProtocolLibHook$2.class
 id\shadowyn\level\PlayerProfile.class
 id\shadowyn\level\LevelService$2.class

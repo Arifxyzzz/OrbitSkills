@@ -1,6 +1,7 @@
 package id.shadowyn.level.hooks;
 
 import id.shadowyn.level.ShadowynLevelPlugin;
+import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.bukkit.Bukkit;
@@ -16,6 +17,14 @@ import org.bukkit.event.Listener;
  * {@link NoClassDefFoundError}, which is an {@link Error} rather than an
  * {@link Exception}, so catching {@code Exception} here would not hold. One failing hook
  * is logged and skipped; the others, and the plugin, carry on.
+ *
+ * <p>Hooks are named by class-name string and built via {@link Class#forName}, never by
+ * class literal or method reference. A {@code PacketEventsHook::new} at the call site
+ * would make the JVM verify {@code PacketEventsHook} the moment {@code registerAll} runs
+ * — before the enabled-check, before the try — and verification resolves the packetevents
+ * types its constructor touches. On a server without packetevents that is a
+ * {@link NoClassDefFoundError} thrown outside every guard this class has. The string
+ * keeps the class untouched until all gates have passed and the catch is armed.
  */
 public final class HookManager {
     private final ShadowynLevelPlugin plugin;
@@ -30,40 +39,34 @@ public final class HookManager {
      * Called once on enable; safe to call again, as already-loaded hooks are skipped.
      */
     public void registerAll() {
-        register(MythicMobsHook.class, "MythicMobs", MythicMobsHook::new);
-        register(MmoItemsHook.class, "MMOItems", MmoItemsHook::new);
+        register("MythicMobs", "id.shadowyn.level.hooks.MythicMobsHook");
+        register("MMOItems", "id.shadowyn.level.hooks.MmoItemsHook");
         // Both packet hooks rewrite the same two packets, so only one may be live.
         // PacketEvents goes first: it hooks the network layer in a way that survives
         // forks whose patched internals ProtocolLib's injector misses.
-        register(PacketEventsHook.class, "packetevents", PacketEventsHook::new);
-        if (!isRegistered(PacketEventsHook.class)) {
-            register(ProtocolLibHook.class, "ProtocolLib", ProtocolLibHook::new);
+        register("packetevents", "id.shadowyn.level.hooks.PacketEventsHook");
+        if (!isRegistered("packetevents")) {
+            register("ProtocolLib", "id.shadowyn.level.hooks.ProtocolLibHook");
         }
     }
 
-    /**
-     * Builds a hook. Separate from {@link java.util.function.Function} because a hook that
-     * resolves another plugin's methods reflectively has to be allowed to fail loudly in its
-     * constructor; that failure is what tells the manager to skip it.
-     */
-    @FunctionalInterface
-    private interface HookFactory<T extends Hook> {
-        T create(ShadowynLevelPlugin plugin) throws Throwable;
-    }
-
-    private <T extends Hook> void register(Class<T> type, String pluginName, HookFactory<T> factory) {
-        if (hooks.containsKey(type)) return;
+    private void register(String pluginName, String className) {
         if (!plugin.getConfig().getBoolean("hooks." + pluginName + ".enabled", true)) return;
         if (!Bukkit.getPluginManager().isPluginEnabled(pluginName)) return;
         try {
-            T hook = factory.create(plugin);
+            Class<? extends Hook> type = Class.forName(className).asSubclass(Hook.class);
+            if (hooks.containsKey(type)) return;
+            Hook hook = type.getDeclaredConstructor(ShadowynLevelPlugin.class).newInstance(plugin);
             if (hook instanceof Listener listener) {
                 Bukkit.getPluginManager().registerEvents(listener, plugin);
             }
             hooks.put(type, hook);
             plugin.getLogger().info("Hooked into " + pluginName + ".");
         } catch (Throwable ex) {
-            plugin.getLogger().warning("Could not hook into " + pluginName + ": " + ex);
+            // Reflective construction wraps the constructor's own failure.
+            Throwable cause = ex instanceof InvocationTargetException ite && ite.getCause() != null
+                    ? ite.getCause() : ex;
+            plugin.getLogger().warning("Could not hook into " + pluginName + ": " + cause);
         }
     }
 
@@ -73,7 +76,14 @@ public final class HookManager {
         return hook == null ? null : type.cast(hook);
     }
 
-    public boolean isRegistered(Class<? extends Hook> type) {
-        return hooks.containsKey(type);
+    /**
+     * Whether the integration for the named plugin is live. Callers that must not touch
+     * a hook class carrying third-party imports (the packet hooks) check by name.
+     */
+    public boolean isRegistered(String pluginName) {
+        for (Hook hook : hooks.values()) {
+            if (hook.pluginName().equals(pluginName)) return true;
+        }
+        return false;
     }
 }

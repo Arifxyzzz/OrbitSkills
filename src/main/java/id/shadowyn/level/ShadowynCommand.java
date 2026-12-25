@@ -41,16 +41,16 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(Text.s("  &#8FA0B7/os give point <player|*> <amount>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os give level <player|*> <amount>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os give exp <player|*> <amount>"));
-            sender.sendMessage(Text.s("  &#8FA0B7/os give fragment <race|class|clan> <player|*> <amount>"));
+            sender.sendMessage(Text.s("  &#8FA0B7/os give fragment <race|class|guild> <player|*> <amount>"));
             sender.sendMessage(Text.s("&#FFD6A5Set:"));
             sender.sendMessage(Text.s("  &#8FA0B7/os set level <player> <value>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os set exp <player> <value>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os set point <player> <value>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os set race <player> <race>"));
-            sender.sendMessage(Text.s("  &#8FA0B7/os set clan <player> <clan>"));
+            sender.sendMessage(Text.s("  &#8FA0B7/os set guild <player> <guild>"));
             sender.sendMessage(Text.s("  &#8FA0B7/os set class [player] <stat> <F-SSS>"));
-            sender.sendMessage(Text.s("  &#8FA0B7/os disable <stats|class|race|clan|all>"));
-            sender.sendMessage(Text.s("  &#8FA0B7/os enable <stats|class|race|clan|all>"));
+            sender.sendMessage(Text.s("  &#8FA0B7/os disable <stats|class|race|guild|all>"));
+            sender.sendMessage(Text.s("  &#8FA0B7/os enable <stats|class|race|guild|all>"));
             sender.sendMessage(Text.s("&#FFD6A5Tools:"));
             sender.sendMessage(Text.s("  &#8FA0B7/os scanall [fix] &8â€” &7Check SP issues"));
             sender.sendMessage(Text.s("  &#8FA0B7/os reload &8â€” &7Reload all configs"));
@@ -146,11 +146,11 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set level <player> <value> &#8FA0B7- Set level + SP"));
         sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set point <player> <value> &#8FA0B7- Set total SP"));
         sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set race <player> <race> &#8FA0B7- Set race"));
-        sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set clan <player> <clan> &#8FA0B7- Set clan"));
+        sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set guild <player> <guild> &#8FA0B7- Set guild"));
         sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os set class [player] <stat> <F-SSS> &#8FA0B7- Set class rank"));
         sender.sendMessage(Text.s("&#FFD6A5â—† Control"));
-        sender.sendMessage(Text.s("&#6D7890â€º &#FFB6C8/os disable <stats|class|race|clan|all> &#8FA0B7- Lock module"));
-        sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os enable <stats|class|race|clan|all> &#8FA0B7- Unlock module"));
+        sender.sendMessage(Text.s("&#6D7890â€º &#FFB6C8/os disable <stats|class|race|guild|all> &#8FA0B7- Lock module"));
+        sender.sendMessage(Text.s("&#6D7890â€º &#B8F7D4/os enable <stats|class|race|guild|all> &#8FA0B7- Unlock module"));
         sender.sendMessage(Text.s("&#6D7890â€º &#C7B8FF/os scanall [fix] &#8FA0B7- Check SP issues"));
         sender.sendMessage(Text.s("&#6D7890â€º &#C7B8FF/os reload &#8FA0B7- Reload files"));
         sender.sendMessage(Text.s("&#6D7890â€º &#C7B8FF/os placeholder &#8FA0B7- Show placeholders"));
@@ -160,12 +160,12 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
 
     private boolean toggleModule(CommandSender sender, String[] args, boolean enabled) {
         if (args.length < 2) {
-            sender.sendMessage(Text.s("&cUsage: /os " + args[0].toLowerCase() + " <stats|class|race|clan|all>"));
+            sender.sendMessage(Text.s("&cUsage: /os " + args[0].toLowerCase() + " <stats|class|race|guild|all>"));
             return true;
         }
         List<String> modules = modules(args[1]);
         if (modules.isEmpty()) {
-            sender.sendMessage(Text.s("&cUnknown module. Use stats, class, race, clan, or all."));
+            sender.sendMessage(Text.s("&cUnknown module. Use stats, class, race, guild, or all."));
             return true;
         }
         for (String module : modules) plugin.getConfig().set("modules." + module, enabled);
@@ -194,7 +194,7 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
             return setStatRank(sender, args);
         }
         if (args.length < 4) {
-            sender.sendMessage(Text.s("&cUsage: /os set <level|exp|point|race|clan> <player> <value>"));
+            sender.sendMessage(Text.s("&cUsage: /os set <level|exp|point|race|guild> <player> <value>"));
             return true;
         }
         Player target = Bukkit.getPlayerExact(args[2]);
@@ -247,15 +247,15 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
             case "clan", "guild" -> {
                 String clan = findGuildClan(args[3]);
                 if (clan == null) {
-                    sender.sendMessage(Text.s("&cClan not found. Use tab complete to see available clans."));
+                    sender.sendMessage(Text.s("&cGuild not found. Use tab complete to see available guilds."));
                     return true;
                 }
                 profile.guildClan(clan);
                 if (target != null) plugin.applyStats(target);
                 plugin.data().save();
-                sender.sendMessage(Text.s("&aSet clan " + targetName + " to " + plugin.clans().guildDisplayName(clan) + "&a."));
+                sender.sendMessage(Text.s("&aSet guild " + targetName + " to " + plugin.clans().guildDisplayName(clan) + "&a."));
             }
-            default -> sender.sendMessage(Text.s("&cUnknown set type. Use level, exp, point, race, or clan."));
+            default -> sender.sendMessage(Text.s("&cUnknown set type. Use level, exp, point, race, or guild."));
         }
         return true;
     }
@@ -453,14 +453,14 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
         if (command.getName().equalsIgnoreCase("resetdata") && args.length == 1) {
             return filter(onlinePlayers(), args[0]);
         }
-        if (args.length == 1) return filter(List.of("class", "clan", "leaderboard", "race", "guide", "help", "give", "set", "enable", "disable", "scanall", "resetdata", "placeholder", "reload"), args[0]);
+        if (args.length == 1) return filter(List.of("class", "guild", "clan", "leaderboard", "race", "guide", "help", "give", "set", "enable", "disable", "scanall", "resetdata", "placeholder", "reload"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("scanall")) return filter(List.of("fix"), args[1]);
-        if (args.length == 2 && (args[0].equalsIgnoreCase("enable") || args[0].equalsIgnoreCase("disable"))) return filter(List.of("stats", "class", "race", "clan", "all"), args[1]);
+        if (args.length == 2 && (args[0].equalsIgnoreCase("enable") || args[0].equalsIgnoreCase("disable"))) return filter(List.of("stats", "class", "race", "guild", "clan", "all"), args[1]);
         if (args.length == 2 && (args[0].equalsIgnoreCase("give") || args[0].equalsIgnoreCase("add"))) return filter(List.of("point", "level", "fragment", "exp"), args[1]);
         if (args.length == 3 && (args[0].equalsIgnoreCase("give") || args[0].equalsIgnoreCase("add")) && args[1].equalsIgnoreCase("fragment")) return filter(plugin.fragments().ids(), args[2]);
         if (args.length == 4 && (args[0].equalsIgnoreCase("give") || args[0].equalsIgnoreCase("add")) && args[1].equalsIgnoreCase("fragment")) return filter(onlinePlayersWithAll(), args[3]);
         if (args.length == 3 && (args[0].equalsIgnoreCase("give") || args[0].equalsIgnoreCase("add"))) return filter(onlinePlayersWithAll(), args[2]);
-        if (args.length == 2 && args[0].equalsIgnoreCase("set")) return filter(List.of("level", "exp", "point", "race", "clan", "class", "stats"), args[1]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("set")) return filter(List.of("level", "exp", "point", "race", "guild", "clan", "class", "stats"), args[1]);
         if (args.length == 3 && args[0].equalsIgnoreCase("set") && isClassArg(args[1])) {
             List<String> values = new ArrayList<>(statNames());
             values.addAll(onlinePlayers());
@@ -472,7 +472,7 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
         if (args.length == 5 && args[0].equalsIgnoreCase("set") && isClassArg(args[1])) return filter(rankNames(), args[4]);
         if (args.length == 3 && args[0].equalsIgnoreCase("set")) return filter(onlinePlayers(), args[2]);
         if (args.length == 4 && args[0].equalsIgnoreCase("set") && args[1].equalsIgnoreCase("race")) return filter(plugin.clans().keys(), args[3]);
-        if (args.length == 4 && args[0].equalsIgnoreCase("set") && args[1].equalsIgnoreCase("clan")) return filter(plugin.clans().guildKeys(), args[3]);
+        if (args.length == 4 && args[0].equalsIgnoreCase("set") && (args[1].equalsIgnoreCase("guild") || args[1].equalsIgnoreCase("clan"))) return filter(plugin.clans().guildKeys(), args[3]);
         if (args.length == 2 && !args[0].equalsIgnoreCase("placeholder") && !args[0].equalsIgnoreCase("reload")) {
             return filter(onlinePlayers(), args[1]);
         }

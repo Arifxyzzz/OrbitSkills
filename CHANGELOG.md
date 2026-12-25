@@ -1,5 +1,59 @@
 # Changelog
 
+## v1.3.0 — Cross-Version Grinding, Races & Guilds
+
+This release expands the grinding system and adds new identities while keeping the plugin compiled against the Paper 1.21.1 API for broad server compatibility.
+
+### v1.2.2 → v1.3.0
+
+| Area | v1.2.2 | v1.3.0 |
+| :-- | :-- | :-- |
+| Grinding | Existing activity and mob/block EXP sources | Expanded source tables, including newer sulfur/cinnabar/Sulfur Cube identifiers |
+| Version support | Existing 1.21.x compatibility | Newer content is optional; unknown names are ignored instead of breaking older servers |
+| Races | 14 races | 19 races, adding `SULFURKIN`, `BOGWITCH`, `BREEZEBORN`, `CREAKINGBORN`, and `PALEBLOOM` |
+| Clan identity | 14 clans and `/clan` as the public command | 15 guilds, `/guild` as the primary command, with `/clan` retained as a legacy alias |
+| Skills | Existing race and clan effects | Five new race/guild identities with separate configuration values and distinct combat skills |
+| Build | `OrbitSkills-1.2.2.jar` | `OrbitSkills-1.3.0.jar` |
+
+### Added
+- **Cross-version grinding entries** — Grinding is not limited to mob kills. It covers mob kills, player kills, mining, woodcutting, farming, digging, fishing, combat damage, archery, brewing, enchanting, smelting, breeding, taming, shearing, honey harvesting, advancements, and raid wins.
+- **New mob EXP sources** — Added `CREAKING` for Pale Garden and retained `BOGGED` and `BREEZE` entries for newer 1.21 content. Unknown entity names are ignored on older servers.
+- **Pale Garden material EXP sources** — Added configurable values for Pale Oak logs/wood, Pale Moss, Pale Hanging Moss, Resin blocks and variants, Resin Clumps, and Eyeblossom. Older servers simply never produce names they do not know.
+- **Sulfur-related EXP sources** — Added configurable entries for sulfur, cinnabar, and Sulfur Cube-related identifiers, including slabs, stairs, walls, bricks, polished variants, spikes, and chiseled blocks.
+- **`SULFURKIN` race** — A new sulfur-themed race with its own configured passive and combat effects.
+- **Four mob-inspired races** — Added Bogged, Breeze, Creaking, and Pale Garden identities with separate stats and combat skills.
+- **`SULFUR_ORDER` guild** — A new guild identity with separate configured bonuses and defensive/offensive effects.
+- **Unique identity skills** — Sulfurkin and Sulfur Order use distinct skill logic rather than sharing a generic effect with an existing race or guild.
+- **`/guild` command** — Added as the primary player-facing guild command.
+
+### New Race Details
+
+Only races introduced in v1.3.0 are detailed here. Stat modifiers are relative percentage bonuses from `source/Races.yml`; combat values are configurable under `race-effects`.
+
+| Race | Rarity | Stats | Skills |
+| :-- | :-- | :-- | :-- |
+| `SULFURKIN` | Mythic | Damage +12%, Health +8%, Defense +4% | Sulfur Eruption adds melee damage, deals configurable splash damage, applies Slowness, and has a 9-second cooldown |
+| `BOGWITCH` | Mythic | Damage +6%, Health +4%, Defense +2%, Archery +12% | Toxic Arrow adds 3 ranged damage, applies Poison for 70 ticks, and has a 6.5-second cooldown |
+| `BREEZEBORN` | Mythic | Damage +8%, Health -2%, Defense +4%, Archery +4% | Gust Strike adds 2.5 melee damage, launches the target, grants Speed II, and has a 7-second cooldown |
+| `CREAKINGBORN` | Mythic | Damage +5%, Health +10%, Defense +10% | Creaking Guard reduces incoming damage by 28%, blinds the attacker for 35 ticks, and has a 7-second cooldown |
+| `PALEBLOOM` | Epic | Damage +3%, Health +5%, Defense +3%, Alchemy +10% | Eyeblossom Mark adds 2 melee damage, applies Glowing and Weakness for 55 ticks, and restores 4% of final damage as health |
+
+The normal stat system remains separate from race modifiers: at the default endgame allocation, Archery targets 105 raw damage, Fighting 120, Power 130, Defense reaches a 40% effective cap, and Health/Alchemy follow their configured curves. Race percentages are layered on top of those configured values.
+
+### New Guild Details
+
+`SULFUR_ORDER` is a Mythic guild with `damage-percent: +3%`, `health-percent: +3%`, `defense-percent: +2%`, and `alchemy-percent: +2%`. Its **Sulfur Order Pulse** adds 3 bonus melee damage, hits nearby enemies within 4 blocks for 1.5 splash damage, applies Weakness II for 55 ticks, and has a 12-second cooldown. The values are configurable under `clan-effects.sulfur-order-*`.
+
+### Changed
+- **Guild terminology** — Help text, command usage, and tab completion now use guild terminology. Internal legacy names such as `ClanService`, `Clans.yml`, and clan placeholders remain available for compatibility.
+- **Version metadata** — Maven, Gradle, and `plugin.yml` now report version `1.3.0`.
+- **API compatibility** — New effects use enums available in the 1.21.1 compile API, while newer game content is resolved by configurable names at runtime.
+
+### Compatibility
+- The plugin remains compiled for Java 21 and Paper API 1.21.1.
+- `/clan` and legacy `/os ... clan` forms continue to work.
+- Existing configuration values are preserved by additive YAML updates.
+
 ## v1.2.2 — Heart Display Compatibility
 
 ### Fixed

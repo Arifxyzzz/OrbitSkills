@@ -377,7 +377,7 @@ public final class LevelService {
                 .replace("{stats_class_fragments}", String.valueOf(classFragments))
                 .replace("{fragment_min}", String.valueOf(fragmentMin))
                 .replace("{fragment_max}", String.valueOf(fragmentMax))
-                .replace("{fragment_types}", fragmentTypes.isEmpty() ? "Races | Class | Clans" : String.join(" | ", fragmentTypes))
+                .replace("{fragment_types}", fragmentTypes.isEmpty() ? "Races | Class | Guilds" : String.join(" | ", fragmentTypes))
                 .replace("{stats_points}", String.valueOf(levelPointReward(level)))
                 .replace("{items}", items.isEmpty() ? "None" : itemSummary(items))
                 .replace("%orbitskills_stats_perlevel%", String.valueOf(levelPointReward(level)));
