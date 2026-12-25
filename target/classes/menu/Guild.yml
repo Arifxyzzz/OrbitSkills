@@ -17,6 +17,15 @@ menu:
         - "{line}"
         - "&#B8F7D4✦ &#8FA0B7{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
         - "{line}"
+        - "&#FFD166Guild stat bonuses:"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
     guild-entry:
       material: TOTEM_OF_UNDYING
       custom-model-data: 2010

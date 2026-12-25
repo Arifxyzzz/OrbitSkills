@@ -27,79 +27,71 @@ messages:
   auto-reroll-reached: "&#B8F7D4Dapat"
   auto-reroll-limit: "&#FFB6C8Limit"
 menu:
-  words: { unlocked: "&#B8F7D4Terbuka", locked: "&#FFB6C8Terkunci" }
-  races:
-    HUMAN:
-      description: ["Ras awal yang seimbang tanpa kelebihan atau kelemahan."]
-    SLIME:
-      description: ["Tubuh elastis yang tahan terhadap knockback."]
-      passive-skills: ["&dRebound &7- memantulkan serangan dan mengurangi damage.", "&dElastic Skin &7- knockback berkurang."]
-    GUARDIAN:
-      description: ["Penjaga samudra yang tangguh di bawah air."]
-      passive-skills: ["&bWater Breathing &7- napas tidak terbatas di bawah air.", "&dIron Scales &7- DEF dan HP tinggi."]
-    DWARF:
-      description: ["Ahli bawah tanah untuk mining dan crafting."]
-      passive-skills: ["&eHaste &7- kecepatan mining permanen.", "&eOre Instinct &7- bonus drop ore.", "&dArmor Mastery &7- DEF tambahan saat memakai armor."]
-    MERMAID:
-      description: ["Penyembuh samudra untuk sustain dan eksplorasi."]
-      passive-skills: ["&bWater Breathing &7- napas tidak terbatas di bawah air.", "&aOcean Bounty &7- bonus EXP fishing.", "&dTidal Heal &7- kekuatan potion meningkat."]
-    ORC:
-      description: ["Petarung buas dengan damage tinggi dan defense rendah."]
-      passive-skills: ["&cBlood Fury &7- serangan melee menimbulkan Wither dan bonus damage.", "&dBerserker &7- bergerak lebih cepat setelah membunuh."]
-    ELF:
-      description: ["Pemanah hutan dengan panah presisi dan ledakan."]
-      passive-skills: ["&cExplosive Arrow &7- panah meledak saat mengenai target.", "&eMulti-Shot &7- menembakkan 2 panah tambahan.", "&dEagle Eye &7- damage archery tinggi."]
-    TITAN:
-      description: ["Tank kolosal dengan HP besar dan duri."]
-      passive-skills: ["&dTitan Blood &7- bonus HP terbesar di antara semua ras.", "&dThorns &7- memantulkan damage kembali ke penyerang."]
-    GOLEM:
-      description: ["Benteng hidup dengan DEF tertinggi."]
-      passive-skills: ["&dStone Skin &7- bonus DEF tertinggi.", "&dQuake &7- serangan melee memperlambat musuh di sekitar.", "&eStone Memory &7- bonus drop mining."]
-    KITSUNE:
-      description: ["Rubah roh lincah dengan debuff dan sustain."]
-      passive-skills: ["&dSpirit Trick &7- menandai musuh dan meningkatkan speed.", "&dFox Step &7- mengurangi damage dan memberi speed saat terkena serangan.", "&5Night Prowler &7- bonus damage pada malam hari."]
-    FROSTBORNE:
-      description: ["Penguasa es untuk memperlambat dan mengendalikan musuh."]
-      passive-skills: ["&bChill &7- serangan memperlambat musuh.", "&dFrozen Armor &7- DEF dan HP yang kuat."]
-    VAMPIRE:
-      description: ["Pemburu malam dengan lifesteal dan speed."]
-      passive-skills: ["&cLifesteal &7- memulihkan sebagian damage yang diberikan.", "&5Night Runner &7- bonus speed pada malam hari.", "&5Blood Moon &7- bonus damage besar pada malam hari."]
-    DRAGONKIN:
-      description: ["Keturunan naga dengan api dan kekuatan besar."]
-      passive-skills: ["&cDragon Breath &7- meluncurkan fireball saat melee hit.", "&cFire Claws &7- setiap serangan membakar target.", "&dDragon Scales &7- statistik serba tinggi."]
-    DEMON:
-      description: ["Hellspawn dengan damage besar namun rapuh dan memiliki petir."]
-      passive-skills: ["&5Hell Strike &7- petir menyerang target dengan bonus damage dan slow.", "&cDemonic Power &7- bonus damage tertinggi dengan pertahanan rendah.", "&dShadow Speed &7- bergerak lebih cepat setelah membunuh."]
-    SULFURKIN:
-      description: ["Penyintas kelahiran sulfur yang meledak setelah serangan melee."]
-      passive-skills: ["&6Sulfur Eruption &7- serangan melee meledakkan musuh di sekitar dan memberi slow.", "&dVolatile Skin &7- bonus damage dan HP dari gua sulfur."]
-    BOGWITCH:
-      description: ["Penyihir rawa dengan kutukan dan kemampuan bertahan."]
+  titles:
+    level: "Levels {page}"
+    stats: "Stats"
+    points: "Stat: {stat}"
+    clan: "Races"
+    guild: "Guilds"
+    guide: "Guide"
+    leaderboard: "Leaderboard"
+    rank: "Classes"
+  guild:
+    entry:
+      lore:
+        - "{line}"
+        - "&#B8F7D4✦ &#8FA0B7Rarity &#F7F3FF{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
+        - "{line}"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
+    auto-toggle:
+      lore: ["&#8FA0B7Rare → Epic → Mythic"]
   guide:
     grinding:
-      lore: ["&#8FA0B7Dapatkan EXP dari sumber grinding yang dikonfigurasi.", "&#8FA0B7Naik level untuk membuka hadiah progresi."]
+      lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
     point:
-      lore: ["&#8FA0B7Gunakan Stat Point di menu Stats.", "&#8FA0B7Setiap stat meningkatkan peran tempur yang berbeda."]
+      lore: ["&#8FA0B7Spend Stat Points in the Stats menu.", "&#8FA0B7Each stat improves a different combat role."]
     fragment:
-      lore: ["&#8FA0B7Fragment digunakan untuk reroll.", "&#8FA0B7Race, Guild, dan Class memiliki pool terpisah."]
+      lore: ["&#8FA0B7Fragments are used for rerolls.", "&#8FA0B7Races, Guilds and Classes have separate pools."]
     clan:
-      lore: ["&#8FA0B7Race memiliki passive dan trait yang unik."]
+      lore: ["&#8FA0B7Unique race passives and traits."]
     guild:
-      lore: ["&#8FA0B7Guild memberikan bonus stat permanen dan ability yang unik."]
+      lore: ["&#8FA0B7Guilds provide permanent stat bonuses and unique ability lore."]
     rank:
-      lore: ["&#8FA0B7Bonus Class berfokus pada stat tempur."]
+      lore: ["&#8FA0B7Class bonuses focus on combat stats."]
     leaderboard:
-      lore: ["&#8FA0B7Bandingkan level dan pengalaman dengan player lain."]
+      lore: ["&#8FA0B7Compare level and experience with other players."]
+  words: { unlocked: "&#B8F7D4Terbuka", locked: "&#FFB6C8Terkunci" }
+  races:
+    HUMAN: { description: ["Ras awal yang seimbang tanpa kelebihan atau kelemahan."] }
+    SLIME: { description: ["Tubuh elastis yang tahan terhadap knockback."], passive-skills: ["&dRebound &7- memantulkan serangan dan mengurangi damage.", "&dElastic Skin &7- knockback berkurang."] }
+    GUARDIAN: { description: ["Penjaga samudra yang tangguh di bawah air."], passive-skills: ["&bWater Breathing &7- napas tidak terbatas di bawah air.", "&dIron Scales &7- DEF dan HP tinggi."] }
+    DWARF: { description: ["Ahli bawah tanah untuk mining dan crafting."], passive-skills: ["&eHaste &7- kecepatan mining permanen.", "&eOre Instinct &7- bonus drop ore.", "&dArmor Mastery &7- DEF tambahan saat memakai armor."] }
+    MERMAID: { description: ["Penyembuh samudra untuk sustain dan eksplorasi."], passive-skills: ["&bWater Breathing &7- napas tidak terbatas di bawah air.", "&aOcean Bounty &7- bonus EXP fishing.", "&dTidal Heal &7- kekuatan potion meningkat."] }
+    ORC: { description: ["Petarung buas dengan damage tinggi dan defense rendah."], passive-skills: ["&cBlood Fury &7- serangan melee menimbulkan Wither dan bonus damage.", "&dBerserker &7- bergerak lebih cepat setelah membunuh."] }
+    ELF: { description: ["Pemanah hutan dengan panah presisi dan ledakan."], passive-skills: ["&cExplosive Arrow &7- panah meledak saat mengenai target.", "&eMulti-Shot &7- menembakkan 2 panah tambahan.", "&dEagle Eye &7- damage archery tinggi."] }
+    SULFURKIN: { description: ["Penyintas kelahiran sulfur yang meledak setelah serangan melee."], passive-skills: ["&6Sulfur Eruption &7- serangan melee meledakkan musuh di sekitar dan memberi slow.", "&dVolatile Skin &7- bonus damage dan HP dari gua sulfur."] }
+    TITAN: { description: ["Tank kolosal dengan HP besar dan duri."], passive-skills: ["&dTitan Blood &7- bonus HP terbesar di antara semua ras.", "&dThorns &7- memantulkan damage kembali ke penyerang."] }
+    GOLEM: { description: ["Benteng hidup dengan DEF tertinggi."], passive-skills: ["&dStone Skin &7- bonus DEF tertinggi.", "&dQuake &7- serangan melee memperlambat musuh di sekitar.", "&eStone Memory &7- bonus drop mining."] }
+    KITSUNE: { description: ["Rubah roh lincah dengan debuff dan sustain."], passive-skills: ["&dSpirit Trick &7- menandai musuh dan meningkatkan speed.", "&dFox Step &7- mengurangi damage dan memberi speed saat terkena serangan.", "&5Night Prowler &7- bonus damage pada malam hari."] }
+    FROSTBORNE: { description: ["Penguasa es untuk memperlambat dan mengendalikan musuh."], passive-skills: ["&bChill &7- serangan memperlambat musuh.", "&dFrozen Armor &7- DEF dan HP yang kuat."] }
+    VAMPIRE: { description: ["Pemburu malam dengan lifesteal dan speed."], passive-skills: ["&cLifesteal &7- memulihkan sebagian damage yang diberikan.", "&5Night Runner &7- bonus speed pada malam hari.", "&5Blood Moon &7- bonus damage besar pada malam hari."] }
+    DRAGONKIN: { description: ["Keturunan naga dengan api dan kekuatan besar."], passive-skills: ["&cDragon Breath &7- meluncurkan fireball saat melee hit.", "&cFire Claws &7- setiap serangan membakar target.", "&dDragon Scales &7- statistik serba tinggi."] }
+    DEMON: { description: ["Hellspawn dengan damage besar namun rapuh dan memiliki petir."], passive-skills: ["&5Hell Strike &7- petir menyerang target dengan bonus damage dan slow.", "&cDemonic Power &7- bonus damage tertinggi dengan pertahanan rendah.", "&dShadow Speed &7- bergerak lebih cepat setelah membunuh."] }
+    BOGWITCH: { description: ["Penyihir rawa dengan kutukan dan kemampuan bertahan."], passive-skills: ["&5Bog Curse &7- serangan dapat melemahkan musuh."] }
+    BREEZEBORN: { description: ["Petarung kelahiran angin yang melontarkan musuh dengan angin padat."], passive-skills: ["&bGust Strike &7- serangan melee mendorong dan mengangkat musuh.", "&fWindstep &7- mendapat Speed setelah memicu hembusan."] }
+    CREAKINGBORN: { description: ["Konstruksi Pale Garden yang sulit dihancurkan dan menakutkan untuk diserang."], passive-skills: ["&8Creaking Guard &7- mengurangi damage masuk dan membutakan penyerang.", "&7Resin Core &7- HP dan DEF tinggi dari resin Pale Garden."] }
+    PALEBLOOM: { description: ["Roh Eyeblossom yang menandai musuh dan mengubah pertarungan menjadi pemulihan."], passive-skills: ["&dEyeblossom Mark &7- serangan melee melemahkan dan membuka target.", "&aBloom Recovery &7- serangan pada target bertanda memulihkan sedikit HP."] }
   guilds:
     SULFUR_ORDER:
-      description:
-        - "Guild alkimia yang ditempa dari sulfur dan ketahanan."
-        - "Anggotanya menukar kekuatan mentah dengan persiapan tempur yang tangguh."
-      passive-skills:
-        - "&#FFB84D+3% &#8FA0B7All damage"
-        - "&#B8F7D4+3% &#8FA0B7Maximum health"
-        - "&#A7E8FF+2% &#8FA0B7Defense"
-        - "&#FFD166+2% &#8FA0B7Potion healing"
+      description: ["Guild alkimia yang ditempa dari sulfur dan ketahanan.", "Anggotanya menukar kekuatan mentah dengan persiapan tempur yang tangguh."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Muat ulang file"

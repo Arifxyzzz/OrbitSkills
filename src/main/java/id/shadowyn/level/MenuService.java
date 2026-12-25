@@ -149,6 +149,7 @@ public final class MenuService implements Listener {
             inv.setItem(statSlots()[index++], configItem("stat-" + type.configKey(), t("menu.stats.stat.name", "&d{stat}", statVars),
                     tl("menu.stats.stat.lore", List.of(
                             "&7Point &f{stat_point} &8| &7{rank_colored}",
+                       "&7{stat_description}",
                             "&7Progress &f{stat_percent}%",
                             "{stat_bar}",
                             "&7Now &f{stat_bonus}",
@@ -695,6 +696,7 @@ public final class MenuService implements Listener {
     private List<String> clanLore(String clan) {
         return expandClanLore(tl("menu.clan.lore", List.of(
                 "&7{clan_description}",
+                   "&dDescription: &f{clan_description_lines}",
                 "&7Chance: &f{chance}%",
                 "&cDMG &f{damage}% &8| &bHP &f{health}%",
                 "&9DEF &f{defense}% &8| &aHeal &f{potion_heal}%",

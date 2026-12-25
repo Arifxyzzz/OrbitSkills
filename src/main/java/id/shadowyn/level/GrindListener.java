@@ -188,8 +188,14 @@ public final class GrindListener implements Listener {
             if (amount <= 0) continue;
             ItemStack item = plugin.fragments().create(fragment, amount);
             if (natural) event.getEntity().getWorld().dropItemNaturally(event.getEntity().getLocation(), item);
-            else if (event.getEntity().getKiller() != null) event.getEntity().getKiller().getInventory().addItem(item);
+            else if (event.getEntity().getKiller() != null) giveItemOrDrop(event.getEntity().getKiller(), item);
             else event.getDrops().add(item);
+        }
+    }
+
+    private void giveItemOrDrop(Player player, ItemStack item) {
+        for (ItemStack leftover : player.getInventory().addItem(item).values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), leftover);
         }
     }
 

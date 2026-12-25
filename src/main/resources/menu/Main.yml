@@ -36,10 +36,10 @@
       lore:
         - "{line}"
         - "&#C7B8FF◆ &#8FA0B7Point &#F7F3FF{stat_point} &#6D7890| {rank_colored}"
-        - "{stat_bar}"
         - "&#B8F7D4◆ &#8FA0B7Now &#F7F3FF{stat_bonus}"
         - "&#FFE7A3◆ &#8FA0B7Each &#F7F3FF{stat_per_point}"
         - "{line}"
+        - "{stat_bar}"
     rank-menu:
       material: NETHER_STAR
       slot: 30

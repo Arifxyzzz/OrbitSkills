@@ -265,7 +265,19 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         File file = new File(getDataFolder(), name);
         if (!file.exists()) return;
         try (InputStreamReader reader = new InputStreamReader(getResource(name), StandardCharsets.UTF_8)) {
-            YamlConfiguration current = YamlConfiguration.loadConfiguration(file);
+            YamlConfiguration current;
+            try {
+                current = YamlConfiguration.loadConfiguration(file);
+            } catch (Exception invalidYaml) {
+                File backup = new File(file.getParentFile(), file.getName() + ".invalid.bak");
+                if (!file.renameTo(backup)) {
+                    getLogger().warning("Cannot repair invalid YAML " + name + "; rename the file manually.");
+                    return;
+                }
+                getLogger().warning("Invalid YAML in " + name + " was backed up to " + backup.getName() + "; restoring bundled defaults.");
+                saveResource(name, false);
+                current = YamlConfiguration.loadConfiguration(file);
+            }
             YamlConfiguration defaults = YamlConfiguration.loadConfiguration(reader);
             boolean changed = mergeSection(current, defaults, "");
             if (changed) current.save(file);
@@ -417,11 +429,27 @@ public final class ShadowynLevelPlugin extends JavaPlugin {
         String language = getConfig().getString("settings.language", "EN").replaceAll("[^A-Za-z0-9_-]", "").toUpperCase(Locale.ROOT);
         File folderFile = new File(getDataFolder(), "lang/Lang" + language + ".yml");
         File fallbackFile = new File(getDataFolder(), "lang/LangEN.yml");
-        langConfig = YamlConfiguration.loadConfiguration(fallbackFile);
+        langConfig = loadYamlWithRecovery(fallbackFile);
         if (folderFile.exists() && !folderFile.equals(fallbackFile)) {
-            mergeInto(langConfig, YamlConfiguration.loadConfiguration(folderFile), "");
+            mergeInto(langConfig, loadYamlWithRecovery(folderFile), "");
         }
         prefix = Text.s(lang("messages.prefix", getConfig().getString("messages.prefix", "")));
+    }
+
+    private YamlConfiguration loadYamlWithRecovery(File file) {
+        try {
+            return YamlConfiguration.loadConfiguration(file);
+        } catch (Exception invalidYaml) {
+            String resource = getDataFolder().toPath().relativize(file.toPath()).toString().replace(File.separatorChar, '/');
+            File backup = new File(file.getParentFile(), file.getName() + ".invalid.bak");
+            if (file.renameTo(backup)) {
+                getLogger().warning("Invalid YAML in " + resource + " was backed up to " + backup.getName() + "; restoring bundled defaults.");
+                saveResource(resource, false);
+                return YamlConfiguration.loadConfiguration(file);
+            }
+            getLogger().warning("Cannot repair invalid YAML " + resource + "; using an empty configuration.");
+            return new YamlConfiguration();
+        }
     }
 
     private void migrateLegacyGuildMenu() {

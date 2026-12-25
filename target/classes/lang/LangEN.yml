@@ -4,7 +4,6 @@
     color: "&#6D7890"
     character: "━"
     length: 20
-
 messages:
   prefix: "&#C7B8FFOrbitSkills &#6D7890› &#F7F3FF"
   no-permission: "&#FFB6C8No permission."
@@ -15,7 +14,7 @@ messages:
   stat-maxed: "&#FFB6C8Max."
   not-enough-points: "&#FFB6C8Not enough SP."
   clan-rerolled: "&#C7B8FFRace &#6D7890› &#F7F3FF%clan% &#6D7890( %rarity% &#6D7890)"
-    clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
+  clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
   need-fragment: "&#FFB6C8Need %amount% Race Fragment."
   need-rank-fragment: "&#FFB6C8Need %amount% Class Fragment."
   rank-rerolled: "&#A7E8FF%stat% &#6D7890› &#F7F3FF%rank% &#6D7890( %rarity% &#6D7890)"
@@ -37,9 +36,6 @@ menu:
     guide: "Guide"
     leaderboard: "Leaderboard"
     rank: "Classes"
-  words:
-    unlocked: "&#B8F7D4Open"
-    locked: "&#FFB6C8Locked"
   guild:
     entry:
       lore:
@@ -56,53 +52,6 @@ menu:
         - "{clan_passive_lines}"
     auto-toggle:
       lore: ["&#8FA0B7Rare → Epic → Mythic"]
-  races:
-    HUMAN:
-      description: ["Balanced starter race - no strengths, no weaknesses."]
-    SLIME:
-      description: ["Elastic body - knockback resistant."]
-      passive-skills: ["&dRebound &7- bounces attackers back and reduces damage.", "&dElastic Skin &7- knockback reduced."]
-    GUARDIAN:
-      description: ["Ocean sentinel - tanky underwater."]
-      passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&dIron Scales &7- high DEF and HP."]
-    DWARF:
-      description: ["Underground master - mining and crafting."]
-      passive-skills: ["&eHaste &7- permanent mining speed.", "&eOre Instinct &7- bonus ore drops.", "&dArmor Mastery &7- extra DEF when wearing armor."]
-    MERMAID:
-      description: ["Ocean healer - sustain and exploration."]
-      passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&aOcean Bounty &7- bonus fishing EXP.", "&dTidal Heal &7- enhanced potion power."]
-    ORC:
-      description: ["Savage warrior - high damage, low defense."]
-      passive-skills: ["&cBlood Fury &7- melee hits cause Wither and bonus damage.", "&dBerserker &7- move faster after a kill."]
-    ELF:
-      description: ["Forest archer - precision and explosive arrows."]
-      passive-skills: ["&cExplosive Arrow &7- arrows explode on hit.", "&eMulti-Shot &7- shoots 2 extra arrows.", "&dEagle Eye &7- high archery damage."]
-    TITAN:
-      description: ["Colossal tank - massive HP and thorns."]
-      passive-skills: ["&dTitan Blood &7- largest HP bonus of all races.", "&dThorns &7- reflects damage back to the attacker."]
-    GOLEM:
-      description: ["Living fortress - highest DEF."]
-      passive-skills: ["&dStone Skin &7- highest DEF bonus.", "&dQuake &7- melee hits slow nearby enemies.", "&eStone Memory &7- bonus mining drops."]
-    KITSUNE:
-      description: ["Agile spirit fox - debuff and sustain."]
-      passive-skills: ["&dSpirit Trick &7- marks enemies and buffs speed.", "&dFox Step &7- reduces damage and grants speed when hit.", "&5Night Prowler &7- bonus damage at night."]
-    FROSTBORNE:
-      description: ["Ice lord - slows and controls enemies."]
-      passive-skills: ["&bChill &7- hits slow enemies.", "&dFrozen Armor &7- solid DEF and HP."]
-    VAMPIRE:
-      description: ["Night hunter - lifesteal and speed."]
-      passive-skills: ["&cLifesteal &7- heals a portion of damage dealt.", "&5Night Runner &7- speed boost at night.", "&5Blood Moon &7- massive damage bonus at night."]
-    DRAGONKIN:
-      description: ["Dragon bloodline - fire and power."]
-      passive-skills: ["&cDragon Breath &7- launches a fireball on melee hit.", "&cFire Claws &7- every hit sets the target on fire.", "&dDragon Scales &7- high all-around stats."]
-    DEMON:
-      description: ["Hellspawn - glass cannon with lightning."]
-      passive-skills: ["&5Hell Strike &7- lightning strikes the target with bonus damage and slow.", "&cDemonic Power &7- highest damage bonus, but fragile.", "&dShadow Speed &7- move faster after a kill."]
-    SULFURKIN:
-      description: ["Sulfur-born survivor - erupts after melee hits."]
-      passive-skills: ["&6Sulfur Eruption &7- melee hits burst nearby enemies and slow them.", "&dVolatile Skin &7- extra damage and HP from sulfur caves."]
-    BOGWITCH:
-      description: ["Swamp witch with curses and strong sustain."]
   guide:
     grinding:
       lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
@@ -118,6 +67,31 @@ menu:
       lore: ["&#8FA0B7Class bonuses focus on combat stats."]
     leaderboard:
       lore: ["&#8FA0B7Compare level and experience with other players."]
+  words: { unlocked: "&#B8F7D4Open", locked: "&#FFB6C8Locked" }
+  races:
+    HUMAN: { description: ["Balanced starter race - no strengths, no weaknesses."] }
+    SLIME: { description: ["Elastic body - knockback resistant."], passive-skills: ["&dRebound &7- bounces attackers back and reduces damage.", "&dElastic Skin &7- knockback reduced."] }
+    GUARDIAN: { description: ["Ocean sentinel - tanky underwater."], passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&dIron Scales &7- high DEF and HP."] }
+    DWARF: { description: ["Underground master - mining and crafting."], passive-skills: ["&eHaste &7- permanent mining speed.", "&eOre Instinct &7- bonus ore drops.", "&dArmor Mastery &7- extra DEF when wearing armor."] }
+    MERMAID: { description: ["Ocean healer - sustain and exploration."], passive-skills: ["&bWater Breathing &7- infinite breath underwater.", "&aOcean Bounty &7- bonus fishing EXP.", "&dTidal Heal &7- enhanced potion power."] }
+    ORC: { description: ["Savage warrior - high damage, low defense."], passive-skills: ["&cBlood Fury &7- melee hits cause Wither and bonus damage.", "&dBerserker &7- move faster after a kill."] }
+    ELF: { description: ["Forest archer - precision and explosive arrows."], passive-skills: ["&cExplosive Arrow &7- arrows explode on hit.", "&eMulti-Shot &7- shoots 2 extra arrows.", "&dEagle Eye &7- high archery damage."] }
+    SULFURKIN: { description: ["Sulfur-born survivor - erupts after melee hits."], passive-skills: ["&6Sulfur Eruption &7- melee hits burst nearby enemies and slow them.", "&dVolatile Skin &7- extra damage and HP from sulfur caves."] }
+    TITAN: { description: ["Colossal tank - massive HP and thorns."], passive-skills: ["&dTitan Blood &7- largest HP bonus of all races.", "&dThorns &7- reflects damage back to the attacker."] }
+    GOLEM: { description: ["Living fortress - highest DEF."], passive-skills: ["&dStone Skin &7- highest DEF bonus.", "&dQuake &7- melee hits slow nearby enemies.", "&eStone Memory &7- bonus mining drops."] }
+    KITSUNE: { description: ["Agile spirit fox - debuff and sustain."], passive-skills: ["&dSpirit Trick &7- marks enemies and buffs speed.", "&dFox Step &7- reduces damage and grants speed when hit.", "&5Night Prowler &7- bonus damage at night."] }
+    FROSTBORNE: { description: ["Ice lord - slows and controls enemies."], passive-skills: ["&bChill &7- hits slow enemies.", "&dFrozen Armor &7- solid DEF and HP."] }
+    VAMPIRE: { description: ["Night hunter - lifesteal and speed."], passive-skills: ["&cLifesteal &7- heals a portion of damage dealt.", "&5Night Runner &7- speed boost at night.", "&5Blood Moon &7- massive damage bonus at night."] }
+    DRAGONKIN: { description: ["Dragon bloodline - fire and power."], passive-skills: ["&cDragon Breath &7- launches a fireball on melee hit.", "&cFire Claws &7- every hit sets the target on fire.", "&dDragon Scales &7- high all-around stats."] }
+    DEMON: { description: ["Hellspawn - glass cannon with lightning."], passive-skills: ["&5Hell Strike &7- lightning strikes the target with bonus damage and slow.", "&cDemonic Power &7- highest damage bonus, but fragile.", "&dShadow Speed &7- move faster after a kill."] }
+    BOGWITCH: { description: ["Swamp witch with curses and strong sustain."], passive-skills: ["&5Bog Curse &7- attacks can weaken enemies."] }
+    BREEZEBORN: { description: ["Breeze-born fighter that launches enemies with compressed wind."], passive-skills: ["&bGust Strike &7- melee hits knock enemies back and lift them.", "&fWindstep &7- gains Speed after triggering a gust."] }
+    CREAKINGBORN: { description: ["Pale Garden construct that is hard to break and unnerving to attack."], passive-skills: ["&8Creaking Guard &7- reduces incoming damage and blinds the attacker.", "&7Resin Core &7- high HP and DEF from Pale Garden resin."] }
+    PALEBLOOM: { description: ["Eyeblossom spirit that marks enemies and converts combat into recovery."], passive-skills: ["&dEyeblossom Mark &7- melee hits weaken and reveal the target.", "&aBloom Recovery &7- marked hits restore a small amount of health."] }
+  guilds:
+    SULFUR_ORDER:
+      description: ["An alchemical guild forged from sulfur and endurance.", "Members trade raw power for hardened combat preparation."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Reload files"
@@ -131,7 +105,7 @@ commands:
   invalid-number: "&#FFB6C8Invalid number."
   invalid-stat: "&#FFB6C8Invalid stat."
   unknown-race: "&#FFB6C8Unknown race."
-    unknown-clan: "&#FFB6C8Unknown guild."
+  unknown-clan: "&#FFB6C8Unknown guild."
 stats:
   names: { archery: "Archery", fighting: "Fighting", power: "Power", defense: "Defense", health: "Health", alchemy: "Alchemy" }
   descriptions:
@@ -144,14 +118,10 @@ stats:
 chat-profile:
   lines:
     - "{line}"
-    - "&#C7B8FF✦ &#F7F3FF{player} &#6D7890| &#FFD6A5Lv {level_padded}"
-    - "&#A7E8FF◆ &#8FA0B7EXP &#F7F3FF{exp}&#6D7890/&#F7F3FF{needed_exp} &#6D7890( &#B8F7D4{exp_percent}% &#6D7890)"
-    - "{progress_bar}"
-    - "{line}"
-    - "&#C7B8FF◆ &#8FA0B7Race &#F7F3FF{race} &#6D7890| &#B8F7D4Guild &#F7F3FF{clan}"
-    - "&#B8F7D4◆ &#8FA0B7SP &#F7F3FF{stats_point} &#6D7890| &#8FA0B7Used &#F7F3FF{used_point}"
-    - "{line}"
-    - "&#FFB6C8◆ &#8FA0B7Damage &#F7F3FF{melee_damage} &#6D7890| &#FFE7A3Archery &#F7F3FF{projectile_damage}"
-    - "&#C7B8FF◆ &#8FA0B7Power &#F7F3FF{unarmed_damage} &#6D7890| &#A7E8FFHP &#F7F3FF{max_health}"
-    - "&#C7B8FF◆ &#8FA0B7DEF &#F7F3FF{defense} &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}"
+    - "&#F7F3FF{player} &#6D7890| &#FFD6A5Lv {level_padded}"
+    - "&#A7E8FFEXP &#F7F3FF{exp}&#6D7890/&#F7F3FF{needed_exp} &#6D7890( &#B8F7D4{exp_percent}% &#6D7890)"
+    - "&#C7B8FFRace &#F7F3FF{race} &#6D7890| &#C7B8FFGuild &#F7F3FF{clan}"
+    - "&#B8F7D4SP &#F7F3FF{stats_point} &#6D7890| &#8FA0B7Used &#F7F3FF{used_point}"
+    - "&#FFB6C8Combat &#F7F3FF+{melee_damage} &#6D7890| &#FFE7A3Archery &#F7F3FF+{projectile_damage}"
+    - "&#A7E8FFHP &#F7F3FF{max_health} &#6D7890| &#C7B8FFDEF &#F7F3FF{defense}"
     - "{line}"

@@ -216,7 +216,7 @@ public final class LevelService {
     private void giveRewardFragments(Player player, String path, int level) {
         if (plugin.levelConfig().getBoolean(path + "random-fragment.enabled", false)) {
             for (var entry : randomFragmentPlan(path, level).entrySet()) {
-                if (entry.getValue() > 0) player.getInventory().addItem(plugin.fragments().create(entry.getKey(), entry.getValue()));
+                if (entry.getValue() > 0) giveItem(player, plugin.fragments().create(entry.getKey(), entry.getValue()));
             }
             return;
         }
@@ -224,14 +224,14 @@ public final class LevelService {
         if (fragments != null) {
             for (String id : fragments.getKeys(false)) {
                 int amount = clampFragmentAmount(fragments.getInt(id, 0));
-                if (amount > 0) player.getInventory().addItem(plugin.fragments().create(id, amount));
+                if (amount > 0) giveItem(player, plugin.fragments().create(id, amount));
             }
             return;
         }
         int clanFragments = clampFragmentAmount(plugin.levelConfig().getInt(path + "clan-fragments", plugin.levelConfig().getInt(path + "fragments", 0)));
-        if (clanFragments > 0) player.getInventory().addItem(plugin.fragments().create(FragmentService.RACES, clanFragments));
+        if (clanFragments > 0) giveItem(player, plugin.fragments().create(FragmentService.RACES, clanFragments));
         int rankFragments = clampFragmentAmount(plugin.levelConfig().getInt(path + "rank-fragments", 0));
-        if (rankFragments > 0) player.getInventory().addItem(plugin.fragments().create(FragmentService.STATS_CLASS, rankFragments));
+        if (rankFragments > 0) giveItem(player, plugin.fragments().create(FragmentService.STATS_CLASS, rankFragments));
     }
 
     private void giveMilestoneRewards(Player player, int level) {
@@ -558,7 +558,13 @@ public final class LevelService {
             Material material = Material.matchMaterial(split[0].toUpperCase(Locale.ROOT));
             if (material == null) continue;
             int amount = split.length > 1 ? Math.max(1, parseInt(split[1], 1)) : 1;
-            player.getInventory().addItem(new ItemStack(material, amount));
+            giveItem(player, new ItemStack(material, amount));
+        }
+    }
+
+    private void giveItem(Player player, ItemStack item) {
+        for (ItemStack leftover : player.getInventory().addItem(item).values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), leftover);
         }
     }
 

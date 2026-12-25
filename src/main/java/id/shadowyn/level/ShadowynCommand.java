@@ -8,6 +8,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 public final class ShadowynCommand implements CommandExecutor, TabCompleter {
     private final ShadowynLevelPlugin plugin;
@@ -376,11 +377,11 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
                         : args[1].toLowerCase().contains("clan") || args[1].toLowerCase().contains("guild")
                         ? FragmentService.CLANS
                         : FragmentService.RACES;
-                for (Player target : targets) target.getInventory().addItem(plugin.fragments().create(fragment, amount));
+                for (Player target : targets) giveItem(target, plugin.fragments().create(fragment, amount));
                 sender.sendMessage(Text.s("&aAdded " + amount + " " + plugin.fragments().resolveId(fragment) + " fragment to " + targetSummary(targets) + "."));
             }
             case "rankfragment", "rankfragments", "rank", "classfragment", "classfragments", "class" -> {
-                for (Player target : targets) target.getInventory().addItem(plugin.fragments().create(FragmentService.STATS_CLASS, amount));
+                for (Player target : targets) giveItem(target, plugin.fragments().create(FragmentService.STATS_CLASS, amount));
                 sender.sendMessage(Text.s("&aAdded " + amount + " Stats_Class fragment to " + targetSummary(targets) + "."));
             }
             case "exp" -> {
@@ -408,9 +409,15 @@ public final class ShadowynCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         String fragment = plugin.fragments().resolveId(args[2]);
-        for (Player target : targets) target.getInventory().addItem(plugin.fragments().create(fragment, amount));
+        for (Player target : targets) giveItem(target, plugin.fragments().create(fragment, amount));
         sender.sendMessage(Text.s("&aAdded " + amount + " " + fragment + " fragment to " + targetSummary(targets) + "."));
         return true;
+    }
+
+    private void giveItem(Player player, ItemStack item) {
+        for (ItemStack leftover : player.getInventory().addItem(item).values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), leftover);
+        }
     }
 
     private boolean hasAdmin(CommandSender sender) {

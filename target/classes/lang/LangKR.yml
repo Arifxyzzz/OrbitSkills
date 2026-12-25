@@ -14,7 +14,7 @@ messages:
   stat-maxed: "&#FFB6C8최대입니다."
   not-enough-points: "&#FFB6C8SP가 부족합니다."
   clan-rerolled: "&#C7B8FF종족 &#6D7890› &#F7F3FF%clan% &#6D7890( %rarity% &#6D7890)"
-    clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
+  clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
   need-fragment: "&#FFB6C8종족 조각이 %amount%개 필요합니다."
   need-rank-fragment: "&#FFB6C8클래스 조각이 %amount%개 필요합니다."
   rank-rerolled: "&#A7E8FF%stat% &#6D7890› &#F7F3FF%rank% &#6D7890( %rarity% &#6D7890)"
@@ -27,6 +27,46 @@ messages:
   auto-reroll-reached: "&#B8F7D4달성"
   auto-reroll-limit: "&#FFB6C8제한"
 menu:
+  titles:
+    level: "Levels {page}"
+    stats: "Stats"
+    points: "Stat: {stat}"
+    clan: "Races"
+    guild: "Guilds"
+    guide: "Guide"
+    leaderboard: "Leaderboard"
+    rank: "Classes"
+  guild:
+    entry:
+      lore:
+        - "{line}"
+        - "&#B8F7D4✦ &#8FA0B7Rarity &#F7F3FF{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
+        - "{line}"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
+    auto-toggle:
+      lore: ["&#8FA0B7Rare → Epic → Mythic"]
+  guide:
+    grinding:
+      lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
+    point:
+      lore: ["&#8FA0B7Spend Stat Points in the Stats menu.", "&#8FA0B7Each stat improves a different combat role."]
+    fragment:
+      lore: ["&#8FA0B7Fragments are used for rerolls.", "&#8FA0B7Races, Guilds and Classes have separate pools."]
+    clan:
+      lore: ["&#8FA0B7Unique race passives and traits."]
+    guild:
+      lore: ["&#8FA0B7Guilds provide permanent stat bonuses and unique ability lore."]
+    rank:
+      lore: ["&#8FA0B7Class bonuses focus on combat stats."]
+    leaderboard:
+      lore: ["&#8FA0B7Compare level and experience with other players."]
   words: { unlocked: "&#B8F7D4개방", locked: "&#FFB6C8잠금" }
   races:
     HUMAN: { description: ["장점과 약점이 없는 균형 잡힌 시작 종족입니다."] }
@@ -45,6 +85,13 @@ menu:
     DRAGONKIN: { description: ["용의 힘을 물려받은 강력한 전사입니다."], passive-skills: ["&6Dragon Breath &7- 공격이 추가 화염 피해를 줍니다."] }
     DEMON: { description: ["높은 피해를 주는 심연의 종족입니다."], passive-skills: ["&4Infernal Power &7- 체력이 낮을 때 피해가 증가합니다."] }
     BOGWITCH: { description: ["저주와 제어에 능한 늪의 마녀입니다."], passive-skills: ["&5Bog Curse &7- 공격이 적을 약화할 수 있습니다."] }
+    BREEZEBORN: { description: ["압축된 바람으로 적을 날려 보내는 바람 태생의 전사입니다."], passive-skills: ["&bGust Strike &7- 근접 공격이 적을 밀치고 띄웁니다.", "&fWindstep &7- 돌풍 발동 후 Speed를 얻습니다."] }
+    CREAKINGBORN: { description: ["부서지기 어렵고 공격하기도 섬뜩한 Pale Garden의 구조물입니다."], passive-skills: ["&8Creaking Guard &7- 받는 피해를 줄이고 공격자를 실명시킵니다.", "&7Resin Core &7- Pale Garden 수지로 높은 HP와 DEF를 얻습니다."] }
+    PALEBLOOM: { description: ["적을 표시하고 전투를 회복으로 바꾸는 Eyeblossom 정령입니다."], passive-skills: ["&dEyeblossom Mark &7- 근접 공격이 대상을 약화하고 드러냅니다.", "&aBloom Recovery &7- 표시된 대상 공격이 약간의 HP를 회복합니다."] }
+  guilds:
+    SULFUR_ORDER:
+      description: ["An alchemical guild forged from sulfur and endurance.", "Members trade raw power for hardened combat preparation."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7파일 다시 불러오기"

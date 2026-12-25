@@ -14,7 +14,7 @@ messages:
   stat-maxed: "&#FFB6C8Max."
   not-enough-points: "&#FFB6C8Kulang ang SP."
   clan-rerolled: "&#C7B8FFRace &#6D7890› &#F7F3FF%clan% &#6D7890( %rarity% &#6D7890)"
-    clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
+  clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
   need-fragment: "&#FFB6C8Kailangan ng %amount% Race Fragment."
   need-rank-fragment: "&#FFB6C8Kailangan ng %amount% Class Fragment."
   rank-rerolled: "&#A7E8FF%stat% &#6D7890› &#F7F3FF%rank% &#6D7890( %rarity% &#6D7890)"
@@ -27,6 +27,46 @@ messages:
   auto-reroll-reached: "&#B8F7D4Nakuha"
   auto-reroll-limit: "&#FFB6C8Limit"
 menu:
+  titles:
+    level: "Levels {page}"
+    stats: "Stats"
+    points: "Stat: {stat}"
+    clan: "Races"
+    guild: "Guilds"
+    guide: "Guide"
+    leaderboard: "Leaderboard"
+    rank: "Classes"
+  guild:
+    entry:
+      lore:
+        - "{line}"
+        - "&#B8F7D4✦ &#8FA0B7Rarity &#F7F3FF{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
+        - "{line}"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
+    auto-toggle:
+      lore: ["&#8FA0B7Rare → Epic → Mythic"]
+  guide:
+    grinding:
+      lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
+    point:
+      lore: ["&#8FA0B7Spend Stat Points in the Stats menu.", "&#8FA0B7Each stat improves a different combat role."]
+    fragment:
+      lore: ["&#8FA0B7Fragments are used for rerolls.", "&#8FA0B7Races, Guilds and Classes have separate pools."]
+    clan:
+      lore: ["&#8FA0B7Unique race passives and traits."]
+    guild:
+      lore: ["&#8FA0B7Guilds provide permanent stat bonuses and unique ability lore."]
+    rank:
+      lore: ["&#8FA0B7Class bonuses focus on combat stats."]
+    leaderboard:
+      lore: ["&#8FA0B7Compare level and experience with other players."]
   words: { unlocked: "&#B8F7D4Bukas", locked: "&#FFB6C8Sarado" }
   races:
     HUMAN: { description: ["Balanseng panimulang lahi na walang lakas o kahinaan."] }
@@ -45,6 +85,13 @@ menu:
     DRAGONKIN: { description: ["Makapangyarihang mandirigma na nagmana ng lakas ng dragon."], passive-skills: ["&6Dragon Breath &7- dagdag na fire damage ang mga atake."] }
     DEMON: { description: ["Lahi mula sa kailaliman na may mataas na damage."], passive-skills: ["&4Infernal Power &7- mas mataas ang damage kapag mababa ang HP."] }
     BOGWITCH: { description: ["Mangkukulam ng latian na mahusay sa curse at control."], passive-skills: ["&5Bog Curse &7- maaaring pahinain ng atake ang mga kaaway."] }
+    BREEZEBORN: { description: ["Mandirigmang isinilang sa hangin na nagpapalipad ng kaaway gamit ang siksik na hangin."], passive-skills: ["&bGust Strike &7- tinutulak at itinataas ng melee hit ang mga kaaway.", "&fWindstep &7- nakakakuha ng Speed matapos magpalabas ng bugso."] }
+    CREAKINGBORN: { description: ["Konstruksiyon ng Pale Garden na mahirap sirain at nakakatakot atakihin."], passive-skills: ["&8Creaking Guard &7- binabawasan ang natatanggap na damage at binubulag ang umaatake.", "&7Resin Core &7- mataas na HP at DEF mula sa resin ng Pale Garden."] }
+    PALEBLOOM: { description: ["Espiritu ng Eyeblossom na nagmamarka ng kaaway at ginagawang recovery ang laban."], passive-skills: ["&dEyeblossom Mark &7- pinapahina at inilalantad ng melee hit ang target.", "&aBloom Recovery &7- nagbabalik ng kaunting HP ang hit sa marked target."] }
+  guilds:
+    SULFUR_ORDER:
+      description: ["An alchemical guild forged from sulfur and endurance.", "Members trade raw power for hardened combat preparation."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7I-reload ang files"

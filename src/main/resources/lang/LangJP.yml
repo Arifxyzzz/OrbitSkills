@@ -14,7 +14,7 @@ messages:
   stat-maxed: "&#FFB6C8最大です。"
   not-enough-points: "&#FFB6C8SPが不足しています。"
   clan-rerolled: "&#C7B8FF種族 &#6D7890› &#F7F3FF%clan% &#6D7890( %rarity% &#6D7890)"
-    clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
+  clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
   need-fragment: "&#FFB6C8種族の欠片が %amount% 個必要です。"
   need-rank-fragment: "&#FFB6C8クラスの欠片が %amount% 個必要です。"
   rank-rerolled: "&#A7E8FF%stat% &#6D7890› &#F7F3FF%rank% &#6D7890( %rarity% &#6D7890)"
@@ -27,6 +27,46 @@ messages:
   auto-reroll-reached: "&#B8F7D4達成"
   auto-reroll-limit: "&#FFB6C8制限"
 menu:
+  titles:
+    level: "Levels {page}"
+    stats: "Stats"
+    points: "Stat: {stat}"
+    clan: "Races"
+    guild: "Guilds"
+    guide: "Guide"
+    leaderboard: "Leaderboard"
+    rank: "Classes"
+  guild:
+    entry:
+      lore:
+        - "{line}"
+        - "&#B8F7D4✦ &#8FA0B7Rarity &#F7F3FF{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
+        - "{line}"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
+    auto-toggle:
+      lore: ["&#8FA0B7Rare → Epic → Mythic"]
+  guide:
+    grinding:
+      lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
+    point:
+      lore: ["&#8FA0B7Spend Stat Points in the Stats menu.", "&#8FA0B7Each stat improves a different combat role."]
+    fragment:
+      lore: ["&#8FA0B7Fragments are used for rerolls.", "&#8FA0B7Races, Guilds and Classes have separate pools."]
+    clan:
+      lore: ["&#8FA0B7Unique race passives and traits."]
+    guild:
+      lore: ["&#8FA0B7Guilds provide permanent stat bonuses and unique ability lore."]
+    rank:
+      lore: ["&#8FA0B7Class bonuses focus on combat stats."]
+    leaderboard:
+      lore: ["&#8FA0B7Compare level and experience with other players."]
   words: { unlocked: "&#B8F7D4開放", locked: "&#FFB6C8ロック" }
   races:
     HUMAN: { description: ["長所も短所もない、バランスの取れた初期種族。"] }
@@ -45,6 +85,13 @@ menu:
     DRAGONKIN: { description: ["ドラゴンの力を受け継いだ強力な戦士。"], passive-skills: ["&6Dragon Breath &7- 攻撃に追加の火炎ダメージ。"] }
     DEMON: { description: ["高いダメージを持つ深淵の種族。"], passive-skills: ["&4Infernal Power &7- HP が低いほどダメージ上昇。"] }
     BOGWITCH: { description: ["呪いと拘束を得意とする沼の魔女。"], passive-skills: ["&5Bog Curse &7- 攻撃で敵を弱体化することがある。"] }
+    BREEZEBORN: { description: ["圧縮した風で敵を吹き飛ばす風生まれの戦士。"], passive-skills: ["&bGust Strike &7- 近接攻撃で敵をノックバックさせ浮かせる。", "&fWindstep &7- 風を起こすとSpeedを得る。"] }
+    CREAKINGBORN: { description: ["壊しにくく攻撃するのも不気味なペールガーデンの構造体。"], passive-skills: ["&8Creaking Guard &7- 受けるダメージを減らし攻撃者を盲目にする。", "&7Resin Core &7- ペールガーデンの樹脂による高いHPとDEF。"] }
+    PALEBLOOM: { description: ["敵を印で追跡し戦闘を回復へ変えるアイブロッサムの精霊。"], passive-skills: ["&dEyeblossom Mark &7- 近接攻撃で敵を弱体化し発見する。", "&aBloom Recovery &7- 印の敵への攻撃で少量のHPを回復する。"] }
+  guilds:
+    SULFUR_ORDER:
+      description: ["An alchemical guild forged from sulfur and endurance.", "Members trade raw power for hardened combat preparation."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7ファイルを再読み込み"

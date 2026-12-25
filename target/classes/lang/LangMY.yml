@@ -14,7 +14,7 @@ messages:
   stat-maxed: "&#FFB6C8Maks."
   not-enough-points: "&#FFB6C8SP tidak mencukupi."
   clan-rerolled: "&#C7B8FFRace &#6D7890› &#F7F3FF%clan% &#6D7890( %rarity% &#6D7890)"
-    clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
+  clan-current: "&#C7B8FFGuild &#6D7890› &#F7F3FF%clan%"
   need-fragment: "&#FFB6C8Perlu %amount% Race Fragment."
   need-rank-fragment: "&#FFB6C8Perlu %amount% Class Fragment."
   rank-rerolled: "&#A7E8FF%stat% &#6D7890› &#F7F3FF%rank% &#6D7890( %rarity% &#6D7890)"
@@ -27,6 +27,46 @@ messages:
   auto-reroll-reached: "&#B8F7D4Dapat"
   auto-reroll-limit: "&#FFB6C8Had"
 menu:
+  titles:
+    level: "Levels {page}"
+    stats: "Stats"
+    points: "Stat: {stat}"
+    clan: "Races"
+    guild: "Guilds"
+    guide: "Guide"
+    leaderboard: "Leaderboard"
+    rank: "Classes"
+  guild:
+    entry:
+      lore:
+        - "{line}"
+        - "&#B8F7D4✦ &#8FA0B7Rarity &#F7F3FF{clan_rarity} &#6D7890| &#F7F3FF{clan_chance}%"
+        - "{line}"
+        - "&#FFB6C8✦ &#8FA0B7DMG &#F7F3FF{damage}% &#6D7890| &#A7E8FFHP &#F7F3FF{health}%"
+        - "&#C7B8FF✦ &#8FA0B7DEF &#F7F3FF{defense}% &#6D7890| &#B8F7D4Heal &#F7F3FF{potion_heal}%"
+        - "&#FFE7A3✦ &#8FA0B7Archery &#F7F3FF{projectile}% &#6D7890| &#FFB6C8Fighting &#F7F3FF{melee}%"
+        - "{line}"
+        - "&#FFD166Guild details:"
+        - "{clan_description_lines}"
+        - "&#B8F7D4Abilities:"
+        - "{clan_passive_lines}"
+    auto-toggle:
+      lore: ["&#8FA0B7Rare → Epic → Mythic"]
+  guide:
+    grinding:
+      lore: ["&#8FA0B7Gain EXP from configured grinding sources.", "&#8FA0B7Level up to unlock progression rewards."]
+    point:
+      lore: ["&#8FA0B7Spend Stat Points in the Stats menu.", "&#8FA0B7Each stat improves a different combat role."]
+    fragment:
+      lore: ["&#8FA0B7Fragments are used for rerolls.", "&#8FA0B7Races, Guilds and Classes have separate pools."]
+    clan:
+      lore: ["&#8FA0B7Unique race passives and traits."]
+    guild:
+      lore: ["&#8FA0B7Guilds provide permanent stat bonuses and unique ability lore."]
+    rank:
+      lore: ["&#8FA0B7Class bonuses focus on combat stats."]
+    leaderboard:
+      lore: ["&#8FA0B7Compare level and experience with other players."]
   words: { unlocked: "&#B8F7D4Terbuka", locked: "&#FFB6C8Terkunci" }
   races:
     HUMAN: { description: ["Race permulaan yang seimbang tanpa kekuatan atau kelemahan."] }
@@ -45,6 +85,13 @@ menu:
     DRAGONKIN: { description: ["Pahlawan kuat yang mewarisi kuasa naga."], passive-skills: ["&6Dragon Breath &7- serangan memberi damage api tambahan."] }
     DEMON: { description: ["Race damage tinggi dari jurang."], passive-skills: ["&4Infernal Power &7- damage meningkat apabila HP rendah."] }
     BOGWITCH: { description: ["Ahli sihir paya yang mahir dalam kutukan dan kawalan."], passive-skills: ["&5Bog Curse &7- serangan boleh melemahkan musuh."] }
+    BREEZEBORN: { description: ["Pejuang kelahiran angin yang melontar musuh dengan angin termampat."], passive-skills: ["&bGust Strike &7- serangan jarak dekat menolak dan mengangkat musuh.", "&fWindstep &7- mendapat Speed selepas mencetuskan hembusan."] }
+    CREAKINGBORN: { description: ["Binaan Pale Garden yang sukar dipecahkan dan menyeramkan untuk diserang."], passive-skills: ["&8Creaking Guard &7- mengurangkan kerosakan masuk dan membutakan penyerang.", "&7Resin Core &7- HP dan DEF tinggi daripada resin Pale Garden."] }
+    PALEBLOOM: { description: ["Roh Eyeblossom yang menanda musuh dan menukar pertempuran kepada pemulihan."], passive-skills: ["&dEyeblossom Mark &7- serangan jarak dekat melemahkan dan mendedahkan sasaran.", "&aBloom Recovery &7- serangan pada sasaran bertanda memulihkan sedikit HP."] }
+  guilds:
+    SULFUR_ORDER:
+      description: ["An alchemical guild forged from sulfur and endurance.", "Members trade raw power for hardened combat preparation."]
+      passive-skills: ["&#FFB84D+3% &#8FA0B7All damage", "&#B8F7D4+3% &#8FA0B7Maximum health", "&#A7E8FF+2% &#8FA0B7Defense", "&#FFD166+2% &#8FA0B7Potion healing"]
 commands:
   help:
     - "&#C7B8FF/orbitskills reload &#6D7890- &#8FA0B7Muat semula fail"
@@ -58,7 +105,7 @@ commands:
   invalid-number: "&#FFB6C8Nombor tidak sah."
   invalid-stat: "&#FFB6C8Stat tidak sah."
   unknown-race: "&#FFB6C8Race tidak dikenali."
-    unknown-clan: "&#FFB6C8Guild tidak dikenali."
+  unknown-clan: "&#FFB6C8Guild tidak dikenali."
 stats:
   names: { archery: "Memanah", fighting: "Lawan", power: "Kuasa", defense: "Pertahanan", health: "Kesihatan", alchemy: "Alkimia" }
   descriptions:

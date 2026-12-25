@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.3.2 — Complete Race Localization & Menu Details
+
+This release completes the race localization set across all supported languages and makes race, Guild, stat, and Guide details visible in the menus.
+
+### Added
+- **Complete race localization** — Added `BREEZEBORN`, `CREAKINGBORN`, and `PALEBLOOM` descriptions and passive skills to all 13 language files.
+- **Localized stat descriptions** — Stat cards now show the localized explanation for each stat.
+- **Race descriptions in the UI** — Race entries now display their localized description before passive skills and combat bonuses.
+- **Guide detail coverage** — Guide pages continue to use localized explanations for grinding, Stat Points, fragments, races, Guilds, classes, and leaderboard features.
+
+### Changed
+- **Guild lore layout** — Guild cards now separate permanent stat bonuses, Guild descriptions, and abilities so `SULFUR_ORDER` is shown consistently with the rest of the Guild data.
+- **Version metadata** — Maven, Gradle, and `plugin.yml` now report version `1.3.2`.
+
 ## v1.3.1 — Guild Menu, Localization & Progress UI
 
 This release refines the Guild interface, improves localized descriptions, and updates the progress bar while preserving familiar English names for common stats and menu items.
